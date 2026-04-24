@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniMagi - Dive into The World Of Anime</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #b1b48d;
+            --card-color: #d1d2b0;
+            --btn-yellow: #facc15;
+            --border-color: #000000;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            color: #000;
+            overflow-x: hidden;
+        }
+
+        .brutalist-border {
+            border: 2px solid var(--border-color);
+        }
+
+        .brutalist-shadow {
+            box-shadow: 6px 6px 0px 0px #000;
+        }
+
+        .brutalist-shadow-sm {
+            box-shadow: 3px 3px 0px 0px #000;
+        }
+
+        /* Custom Clip Paths */
+        .clip-hero {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 90% 100%, 0% 100%);
+        }
+
+        .clip-card-left {
+            clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 25%);
+        }
+
+        /* Animations */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: rotate 20s linear infinite;
+        }
+
+        .nav-pill {
+            background-color: #000;
+            border-radius: 9999px;
+            padding: 8px 32px;
+            display: flex;
+            gap: 24px;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-link:hover {
+            color: #ccc;
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--btn-yellow);
+        }
+
+        .retro-window {
+            background: #d1d2b0;
+            border: 1px solid #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+        }
+
+        .retro-title-bar {
+            background: #c0c1a0;
+            border-bottom: 1px solid #000;
+            height: 14px;
+            display: flex;
+            justify-content: flex-end;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .window-btn {
+            width: 8px;
+            height: 8px;
+            border: 1px solid #000;
+            background: #fff;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10 lg:p-14">
+
+    <!-- Navigation -->
+    <nav class="max-w-screen-2xl mx-auto flex justify-between items-center mb-16">
+        <div class="text-2xl font-black italic">AniMagi</div>
+        
+        <div class="hidden md:flex nav-pill">
+            <a href="#" class="nav-link active">Home</a>
+            <a href="#" class="nav-link">Blog</a>
+            <a href="#" class="nav-link">Contact Us</a>
+            <a href="#" class="nav-link">Download</a>
+        </div>
+
+        <button class="brutalist-border rounded-full px-8 py-2 font-black text-xs uppercase hover:bg-black hover:text-white transition-all">
+            Login
+        </button>
+    </nav>
+
+    <!-- Main Section -->
+    <main class="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-12">
+            <div class="relative">
+                <h1 class="text-7xl md:text-9xl font-black leading-[0.85] tracking-tighter uppercase">
+                    Dive into The <br>
+                    World Of <br>
+                    Anime!
+                </h1>
+                
+                <!-- Rotating Circular Badge -->
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 lg:-right-10">
+                    <div class="relative w-40 h-40 flex items-center justify-center">
+                        <svg class="animate-spin-slow w-full h-full" viewBox="0 0 100 100">
+                            <path id="textPath" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none" />
+                            <text class="text-[7px] font-bold uppercase tracking-[0.3em]">
+                                <textPath xlink:href="#textPath">
+                                    • Anime Character Generation • Anime Character Generation 
+                                </textPath>
+                            </text>
+                        </svg>
+                        <div class="absolute bg-black text-white rounded-full w-20 h-20 flex flex-col items-center justify-center text-[10px] font-black uppercase text-center p-2 leading-none">
+                            <span class="mb-1">★</span>
+                            <span>Start</span>
+                            <span>Generate</span>
+                            <span class="mt-1">★</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Big Hero Card -->
+            <div class="relative mt-8">
+                <div class="brutalist-border rounded-3xl overflow-hidden bg-gray-300 brutalist-shadow aspect-[16/8]">
+                    <img src="https://images.unsplash.com/photo-1578632738980-302306716943?auto=format&fit=crop&q=80&w=1200" 
+                         alt="90s Anime Style" 
+                         class="w-full h-full object-cover grayscale-[0.1] clip-hero">
+                </div>
+                <!-- Create Memes Button -->
+                <div class="absolute bottom-6 right-6">
+                    <button class="bg-[#facc15] brutalist-border rounded-2xl p-4 brutalist-shadow-sm flex flex-col items-center hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
+                         <div class="text-xl mb-1">
+                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                         </div>
+                         <span class="text-[9px] font-black uppercase leading-tight text-center">Create<br>Memes</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="lg:col-span-5 flex flex-col gap-8">
+            
+            <!-- Mood Recognition Card -->
+            <div class="bg-[#d1d2b0] brutalist-border rounded-3xl flex overflow-hidden brutalist-shadow relative h-48">
+                <div class="w-2/5 border-r-2 border-black">
+                    <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&q=80&w=400" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="w-3/5 p-5 flex flex-col justify-between">
+                    <div class="flex justify-between">
+                        <div>
+                            <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-2">Mood Recognition</h3>
+                            <p class="text-[10px] font-bold opacity-80 leading-relaxed pr-8">
+                                Our AI analyzes your facial expressions to generate anime characters matching your mood.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs">★</span>
+                            <span class="text-xs">★</span>
+                        </div>
+                    </div>
+                    <button class="bg-[#facc15] brutalist-border rounded-full px-6 py-2 text-[10px] font-black uppercase w-fit brutalist-shadow-sm hover:shadow-none transition-all">
+                        Scan My Face
+                    </button>
+                </div>
+
+                <!-- Floating Retro Window -->
+                <div class="absolute -right-2 top-1/2 -translate-y-1/2 w-32 h-32 hidden xl:block z-10">
+                    <div class="retro-window w-full h-full p-0.5 flex flex-col">
+                        <div class="retro-title-bar">
+                            <div class="window-btn"></div>
+                            <div class="window-btn"></div>
+                            <div class="window-btn"></div>
+                        </div>
+                        <div class="flex-grow bg-black">
+                            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=300" 
+                                 class="w-full h-full object-cover opacity-90">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Webcam Transform Card -->
+            <div class="bg-[#d1d2b0] brutalist-border rounded-3xl flex overflow-hidden brutalist-shadow h-48">
+                <div class="w-2/5 border-r-2 border-black relative">
+                    <img src="https://images.unsplash.com/photo-1528319725582-ddc096101511?auto=format&fit=crop&q=80&w=400" 
+                         class="w-full h-full object-cover grayscale">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-black/20 p-2 rounded-full border border-white/50 backdrop-blur-sm">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-3/5 p-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-2">Webcam Transform</h3>
+                        <p class="text-[10px] font-bold opacity-80 leading-relaxed">
+                            See yourself transformed into your favorite anime style in real-time!
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <button class="bg-[#facc15] brutalist-border rounded-full px-6 py-2 text-[10px] font-black uppercase brutalist-shadow-sm hover:shadow-none transition-all">
+                            Try Real-Time
+                        </button>
+                        <div class="font-black text-xl">↑</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Mini Card -->
+                <div class="col-span-4 bg-[#d1d2b0] brutalist-border rounded-3xl overflow-hidden brutalist-shadow relative h-40">
+                    <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&q=80&w=300" 
+                         class="w-full h-full object-cover clip-card-left">
+                    <div class="absolute top-3 right-3 flex flex-col gap-1">
+                        <span class="text-xs">★</span>
+                        <span class="text-xs">★</span>
+                    </div>
+                    <div class="absolute bottom-3 right-3 text-xl font-black">↑</div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="col-span-8 bg-[#d1d2b0] brutalist-border rounded-3xl p-6 brutalist-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xs font-black uppercase tracking-tight leading-tight">Smartphone App Memes</h4>
+                            <div class="flex gap-1">
+                                <div class="w-1 h-1 bg-black rounded-full"></div>
+                                <div class="w-1 h-1 bg-black rounded-full"></div>
+                                <div class="w-1 h-1 bg-black rounded-full"></div>
+                            </div>
+                        </div>
+                        <p class="text-[9px] font-bold leading-relaxed opacity-70 uppercase">
+                            The smartphone application MEMES, where ANIMAGI serves as the core technology behind, is now available in Apple App Store & Google Play.
+                        </p>
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="bg-[#facc15] brutalist-border rounded-full px-4 py-1.5 text-[9px] font-black uppercase flex items-center gap-2 brutalist-shadow-sm hover:shadow-none transition-all">
+                            Download
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="mt-20 text-center text-[10px] font-black uppercase opacity-20">
+        AniMagi Studio // Established 1994
+    </div>
+
+</body>
+</html>

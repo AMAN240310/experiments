@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SANCTUARY OS - AI CHAT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f4f4",
+                    "on-secondary-container": "#005c5c",
+                    "surface-bright": "#faf9f9",
+                    "on-tertiary-fixed-variant": "#026500",
+                    "background": "#faf9f9",
+                    "tertiary": "#026f00",
+                    "secondary-fixed-dim": "#85e4e3",
+                    "on-primary": "#f9f6ff",
+                    "on-primary-fixed-variant": "#2e37ff",
+                    "secondary": "#006a6a",
+                    "surface-dim": "#d5dbdc",
+                    "error-container": "#fe8983",
+                    "on-tertiary-fixed": "#014500",
+                    "on-background": "#2e3334",
+                    "secondary-container": "#93f2f2",
+                    "on-error": "#fff7f6",
+                    "on-tertiary-container": "#015a00",
+                    "primary": "#343dff",
+                    "outline": "#767c7c",
+                    "primary-fixed-dim": "#cfd1ff",
+                    "tertiary-dim": "#026100",
+                    "inverse-on-surface": "#9c9d9d",
+                    "on-tertiary": "#ebffdf",
+                    "on-primary-fixed": "#0001d9",
+                    "outline-variant": "#aeb3b4",
+                    "error-dim": "#4e0309",
+                    "secondary-fixed": "#93f2f2",
+                    "surface-container": "#eceeee",
+                    "surface-container-high": "#e5e9e9",
+                    "surface": "#faf9f9",
+                    "on-secondary-fixed-variant": "#006666",
+                    "tertiary-fixed": "#00fd00",
+                    "primary-fixed": "#e0e0ff",
+                    "on-surface": "#2e3334",
+                    "on-error-container": "#752121",
+                    "tertiary-fixed-dim": "#01ed00",
+                    "primary-dim": "#1a21ff",
+                    "inverse-primary": "#7c84ff",
+                    "on-surface-variant": "#5b6061",
+                    "error": "#9f403d",
+                    "tertiary-container": "#00fd00",
+                    "on-primary-container": "#181eff",
+                    "primary-container": "#e0e0ff",
+                    "on-secondary": "#e0fffe",
+                    "surface-container-highest": "#dfe3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#343dff",
+                    "on-secondary-fixed": "#004747",
+                    "surface-variant": "#dfe3e4",
+                    "secondary-dim": "#005d5d",
+                    "inverse-surface": "#0d0e0f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .inset-bevel {
+            border-top: 2px solid #767c7c;
+            border-left: 2px solid #767c7c;
+            border-bottom: 2px solid #ffffff;
+            border-right: 2px solid #ffffff;
+        }
+        .outset-bevel {
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-bottom: 2px solid #767c7c;
+            border-right: 2px solid #767c7c;
+        }
+        .outset-bevel-active:active {
+            border-top: 2px solid #767c7c;
+            border-left: 2px solid #767c7c;
+            border-bottom: 2px solid #ffffff;
+            border-right: 2px solid #ffffff;
+            transform: scale(0.98);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 16px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #eceeee;
+            border-left: 1px solid #767c7c;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dfe3e4;
+            border: 2px solid;
+            border-top-color: #ffffff;
+            border-left-color: #ffffff;
+            border-bottom-color: #767c7c;
+            border-right-color: #767c7c;
+        }
+    </style>
+</head>
+<body class="bg-surface-container font-body text-on-surface h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 z-50 flex justify-between items-center px-1 h-8 bg-[#000080] text-white font-label text-sm font-bold uppercase border-b-2 border-b-[#848484]">
+<div class="flex items-center gap-4">
+<div class="text-base font-bold text-white px-2 py-1">SANCTUARY OS</div>
+<nav class="hidden md:flex gap-4">
+<span class="text-white font-bold hover:bg-[#343DFF] cursor-pointer px-2">File</span>
+<span class="text-[#C0C0C0] hover:bg-[#343DFF] cursor-pointer px-2">Edit</span>
+<span class="text-[#C0C0C0] hover:bg-[#343DFF] cursor-pointer px-2">View</span>
+<span class="text-[#C0C0C0] hover:bg-[#343DFF] cursor-pointer px-2">Help</span>
+</nav>
+</div>
+<div class="flex items-center gap-1">
+<div class="flex items-center gap-1 mr-4 border-2 border-inset border-[#848484] bg-white/10 px-2 h-6">
+<span class="material-symbols-outlined text-sm">search</span>
+<input class="bg-transparent border-none outline-none text-xs text-white placeholder-white/50 w-32" placeholder="SYSTEM SEARCH..." type="text"/>
+</div>
+<button class="hover:bg-[#343DFF] px-2 h-6 flex items-center"><span class="material-symbols-outlined text-sm">minimize</span></button>
+<button class="hover:bg-[#343DFF] px-2 h-6 flex items-center"><span class="material-symbols-outlined text-sm">fullscreen</span></button>
+<button class="hover:bg-red-600 px-2 h-6 flex items-center"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</header>
+<div class="flex flex-1 pt-8 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col w-64 bg-[#DFE3E4] border-r-4 border-r-[#848484] border-t-4 border-t-[#FFFFFF] border-l-4 border-l-[#FFFFFF] z-40 pt-10">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3 mb-2">
+<img alt="User Avatar" class="w-10 h-10 outset-bevel" data-alt="minimalist 8-bit style pixel art avatar of a person in a white turtleneck on a neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN109G8JTZpUPzcxG8MwV04u0nSET18PHKcDnqQY2VpGSLNYXbyz2-REKCOIOEXjiONGRCkphjIEbIfIcMHaHmRfgIWCV8gUgbkVJk7BoNRMyNX1hi_MJTcmR5OkV4iaGfc3UU0az8CXuGga7u0sR8f-j56h76ddVyQ0shNpwY3Tcpcjt7muaKRAhoDFYlCGHpOwE_GPKgHjRz5CB7xS8gD0CXj5hz1XxcXhTMiycQ8ylnQVOMuWuyRG0EapfsSCWE1Y2gB_pnZ-w"/>
+<div>
+<div class="text-lg font-black text-black tracking-tighter uppercase font-headline leading-tight">SANCTUARY V1.0</div>
+<div class="font-['Space_Grotesk'] uppercase tracking-wider text-[10px] text-primary font-bold">System Online</div>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container-high outset-bevel outset-bevel-active text-black font-label text-xs font-black tracking-widest uppercase mb-4">
+                    NEW LOG
+                </button>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-[#C0C0C0] font-label uppercase text-xs tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">desktop_windows</span> Desktop
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 bg-[#DFE3E4] border-2 border-t-[#848484] border-l-[#848484] border-b-[#FFFFFF] border-r-[#FFFFFF] text-black font-bold font-label uppercase text-xs tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">psychology</span> Therapy
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-[#C0C0C0] font-label uppercase text-xs tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">edit_note</span> Journal
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-[#C0C0C0] font-label uppercase text-xs tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">grid_view</span> Mood Grid
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-[#C0C0C0] font-label uppercase text-xs tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">settings</span> System Settings
+                </a>
+</nav>
+<div class="p-2 border-t-2 border-t-[#848484] bg-surface-container-high">
+<a class="flex items-center gap-3 px-4 py-1 text-gray-700 hover:bg-[#C0C0C0] font-label uppercase text-xs" href="#">
+<span class="material-symbols-outlined text-base">help</span> Help
+                </a>
+<a class="flex items-center gap-3 px-4 py-1 text-gray-700 hover:bg-[#C0C0C0] font-label uppercase text-xs" href="#">
+<span class="material-symbols-outlined text-base">power_settings_new</span> Shutdown
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex h-full bg-surface-container-high p-4 overflow-hidden gap-4">
+<!-- Chat Window Container -->
+<div class="flex-1 flex flex-col outset-bevel bg-surface-container min-w-0">
+<!-- Chat Header -->
+<div class="bg-secondary px-3 py-1 flex items-center justify-between text-white font-label text-xs font-bold uppercase tracking-wider">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">chat_bubble</span>
+<span>SESSION: AI_GUIDE_01 // CONNECTION: SECURE</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-xs">remove</span>
+<span class="material-symbols-outlined text-xs">close</span>
+</div>
+</div>
+<!-- Messages Panel -->
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 inset-bevel bg-surface-container-lowest custom-scrollbar">
+<!-- System Message -->
+<div class="text-center">
+<span class="bg-surface-container px-4 py-1 text-[10px] font-headline text-outline-variant uppercase tracking-widest border border-outline-variant">
+                            Session initiated at 09:42:01 UTC
+                        </span>
+</div>
+<!-- AI Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="flex items-center gap-2 mb-1 px-1">
+<span class="text-[10px] font-black uppercase text-secondary">AI Guide</span>
+<span class="text-[10px] text-outline">09:42</span>
+</div>
+<div class="bg-surface-container-high outset-bevel p-3 text-sm leading-relaxed border-l-4 border-l-secondary">
+                            Hello. I am Sanctuary OS. How are you feeling today? Remember, this space is private and encrypted for your peace of mind.
+                        </div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end max-w-[85%] ml-auto">
+<div class="flex items-center gap-2 mb-1 px-1">
+<span class="text-[10px] text-outline">09:43</span>
+<span class="text-[10px] font-black uppercase text-primary">User_01</span>
+</div>
+<div class="bg-primary text-white p-3 text-sm leading-relaxed outset-bevel border-r-4 border-r-primary-dim">
+                            I'm feeling a bit overwhelmed with work lately. Everything feels like it's moving too fast.
+                        </div>
+</div>
+<!-- AI Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="flex items-center gap-2 mb-1 px-1">
+<span class="text-[10px] font-black uppercase text-secondary">AI Guide</span>
+<span class="text-[10px] text-outline">09:44</span>
+</div>
+<div class="bg-surface-container-high outset-bevel p-3 text-sm leading-relaxed border-l-4 border-l-secondary">
+                            That's understandable. Modern pacing can be taxing on the nervous system. Shall we try a "System Defragmentation" exercise together? It's a quick 5-minute breathing focus.
+                        </div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end max-w-[85%] ml-auto">
+<div class="flex items-center gap-2 mb-1 px-1">
+<span class="text-[10px] text-outline">09:45</span>
+<span class="text-[10px] font-black uppercase text-primary">User_01</span>
+</div>
+<div class="bg-primary text-white p-3 text-sm leading-relaxed outset-bevel border-r-4 border-r-primary-dim">
+                            Yes, let's try that. I need to slow down.
+                        </div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-center gap-2 px-1">
+<span class="text-[10px] font-headline text-secondary animate-pulse uppercase tracking-tighter">AI is typing...</span>
+</div>
+</div>
+<!-- Input Area -->
+<div class="bg-surface-container-high p-3 flex gap-2 items-center">
+<div class="flex-1 inset-bevel bg-white px-3 py-2">
+<input class="w-full bg-transparent border-none outline-none text-sm placeholder-outline-variant font-body" placeholder="Type message..." type="text"/>
+</div>
+<button class="bg-primary text-white px-6 py-2 outset-bevel outset-bevel-active font-label text-xs font-black uppercase tracking-widest flex items-center gap-2">
+<span>SEND</span>
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+<!-- Right Sidebar: Active Users & Settings -->
+<div class="w-72 flex flex-col gap-4">
+<!-- Active Users Panel -->
+<div class="outset-bevel bg-surface-container flex flex-col">
+<div class="bg-outline text-white px-3 py-1 flex items-center gap-2 font-label text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">group</span>
+<span>Active Units</span>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<div class="flex items-center gap-3 p-1 hover:bg-surface-container-lowest">
+<div class="w-8 h-8 inset-bevel bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<div class="text-xs font-bold uppercase">AI Guide</div>
+<div class="text-[9px] text-secondary font-bold uppercase">Processing...</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-1 hover:bg-surface-container-lowest">
+<div class="w-8 h-8 inset-bevel bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div>
+<div class="text-xs font-bold uppercase">User_01</div>
+<div class="text-[9px] text-primary font-bold uppercase">IDLE</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Settings Panel -->
+<div class="outset-bevel bg-surface-container flex-1 flex flex-col">
+<div class="bg-outline text-white px-3 py-1 flex items-center gap-2 font-label text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">settings_input_component</span>
+<span>Terminal Opts</span>
+</div>
+<div class="p-4 flex flex-col gap-4">
+<div>
+<label class="text-[10px] font-black uppercase text-outline block mb-2">Interface Font Size</label>
+<div class="flex gap-1 h-6">
+<button class="flex-1 inset-bevel text-[10px] bg-white font-bold">8PT</button>
+<button class="flex-1 outset-bevel text-[10px] bg-surface-container-high font-bold">10PT</button>
+<button class="flex-1 outset-bevel text-[10px] bg-surface-container-high font-bold">12PT</button>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-black uppercase text-outline block mb-2">Encryption Protocol</label>
+<div class="inset-bevel bg-white p-2 text-[10px] font-mono flex items-center justify-between">
+<span class="text-secondary font-bold">AES-256-GCM</span>
+<span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<div class="w-4 h-4 inset-bevel bg-white flex items-center justify-center">
+<div class="w-2 h-2 bg-secondary"></div>
+</div>
+<span class="text-[10px] font-black uppercase">Enable Audio Feedback</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<div class="w-4 h-4 inset-bevel bg-white"></div>
+<span class="text-[10px] font-black uppercase">Auto-Archive Logs</span>
+</label>
+</div>
+<div class="mt-auto">
+<button class="w-full bg-error-container text-on-error-container py-2 outset-bevel outset-bevel-active text-[10px] font-black uppercase tracking-widest border border-error">
+                                CLEAR BUFFER
+                            </button>
+</div>
+</div>
+</div>
+<!-- Ad/Brand Element (Bento style) -->
+<div class="outset-bevel h-24 relative overflow-hidden bg-primary-container">
+<img class="w-full h-full object-cover opacity-30 grayscale mix-blend-overlay" data-alt="abstract noise texture with scanlines and pixelated digital patterns in blue and grey tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnDoCyaoXhq7B0J51nTbgwPIHaajovKIRRxokvY-vFyXujfDVOJYcsG-kLSrQdkVpAeg3nDW-4MVX1ftsEWtpz4GgpOQB92JBh7iwtjqcYb1BVetMN13plhBur6aoRioEVgFnKIWLsjAakxgERS4G-roUQ5jStL4P-sFaJq-3hTCBwl43YtxtULd8eGqJyqrpkxXuBE3gtdMP9lZd8uB1TIyzvDcwjZoYRCF4O5vDvxtha_vZrWeGCv2QZrF-jcrEDZs-f4aBIBVI"/>
+<div class="absolute inset-0 flex flex-col justify-center items-center p-3 text-center">
+<div class="text-[10px] font-black text-primary leading-tight uppercase">System Integrity Nominal</div>
+<div class="text-[8px] text-on-surface-variant font-headline mt-1 tracking-tighter">EST. 1994 // SANCTUARY CORP</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

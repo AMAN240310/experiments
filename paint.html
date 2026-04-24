@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHEREAL_PAINT.EXE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-color: #f4d3c5;
+            --window-bg: #fdf6e3;
+            --accent: #e6b19d;
+            --text-main: #5d4037;
+            --border: #2d1b10;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            background-image: radial-gradient(var(--text-main) 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-opacity: 0.1;
+        }
+
+        .retro-border {
+            border: 2px solid var(--text-main);
+            box-shadow: 4px 4px 0px 0px rgba(93, 64, 55, 0.2);
+        }
+
+        .window-header {
+            background-color: var(--accent);
+            border-bottom: 2px solid var(--text-main);
+            cursor: move;
+        }
+
+        .tool-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--text-main);
+            background: var(--window-bg);
+            box-shadow: 2px 2px 0px 0px var(--text-main);
+            transition: all 0.1s;
+        }
+
+        .tool-btn:active, .tool-btn.active {
+            box-shadow: 0px 0px 0px 0px var(--text-main);
+            transform: translate(2px, 2px);
+            background-color: var(--accent);
+        }
+
+        .color-swatch {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--text-main);
+            cursor: pointer;
+        }
+
+        .color-swatch.active {
+            outline: 2px solid var(--text-main);
+            outline-offset: 1px;
+            z-index: 10;
+        }
+
+        #canvas-container {
+            background-image: radial-gradient(var(--text-main) 0.5px, #fdf6e3 0.5px);
+            background-size: 10px 10px;
+        }
+
+        canvas {
+            cursor: crosshair;
+            image-rendering: pixelated;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--window-bg); border-left: 2px solid var(--text-main); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border: 2px solid var(--text-main); }
+
+        .modal-overlay {
+            background: rgba(93, 64, 55, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        input[type=range] {
+            accent-color: var(--text-main);
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <!-- Top Menu Bar -->
+    <header class="bg-[#fdf6e3] border-b-2 border-[#5d4037] px-4 py-2 flex items-center justify-between z-50">
+        <div class="flex items-center gap-6">
+            <h1 class="text-sm font-bold italic tracking-tighter uppercase">Ethereal_Paint.v1</h1>
+            <nav class="hidden md:flex gap-4 text-[10px] uppercase font-bold opacity-70">
+                <span class="hover:underline cursor-pointer">File</span>
+                <span class="hover:underline cursor-pointer">Edit</span>
+                <span class="hover:underline cursor-pointer">Effects</span>
+                <span class="hover:underline cursor-pointer">View</span>
+            </nav>
+        </div>
+        <div class="flex gap-4 items-center">
+            <button onclick="undo()" class="hover:opacity-60"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
+            <button onclick="redo()" class="hover:opacity-60"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg></button>
+            <div class="w-px h-4 bg-[#5d4037] opacity-20"></div>
+            <button onclick="downloadImage()" class="flex items-center gap-2 bg-[#5d4037] text-white text-[10px] px-3 py-1 font-bold hover:bg-[#2d1b10]">
+                SAVE.PNG
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 p-4 flex gap-4 overflow-hidden relative">
+        
+        <!-- Left Toolbar Window -->
+        <div class="flex flex-col gap-4 w-16 md:w-32 z-20">
+            <div class="retro-border bg-[#fdf6e3] flex flex-col">
+                <div class="window-header p-1 flex justify-center">
+                    <span class="text-[8px] font-bold uppercase tracking-widest">Tools</span>
+                </div>
+                <div class="p-2 grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <button id="btn-pencil" onclick="setTool('pencil')" class="tool-btn active" title="Brush">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                    </button>
+                    <button id="btn-eraser" onclick="setTool('eraser')" class="tool-btn" title="Eraser">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+                    </button>
+                    <button id="btn-line" onclick="setTool('line')" class="tool-btn" title="Line">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5"/></svg>
+                    </button>
+                    <button id="btn-rect" onclick="setTool('rect')" class="tool-btn" title="Rectangle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+                    </button>
+                    <button id="btn-circle" onclick="setTool('circle')" class="tool-btn" title="Circle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                    </button>
+                    <button onclick="clearCanvas()" class="tool-btn" title="Clear">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                    </button>
+                </div>
+                <div class="px-2 pb-4 pt-2 border-t border-[#5d4037]/20">
+                    <div class="text-[8px] font-bold uppercase mb-2">Size</div>
+                    <input type="range" id="brush-size" min="1" max="50" value="5" class="w-full">
+                </div>
+            </div>
+
+            <div class="retro-border bg-[#fdf6e3] mt-2">
+                <div class="window-header p-1 flex justify-center">
+                    <span class="text-[8px] font-bold uppercase tracking-widest">State</span>
+                </div>
+                <div class="p-2 flex items-center justify-center gap-2">
+                    <div id="current-color-preview" class="w-8 h-8 border-2 border-[#5d4037] bg-[#5d4037]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas Window -->
+        <div class="flex-1 flex flex-col z-10">
+            <div class="retro-border bg-[#fdf6e3] flex flex-col h-full">
+                <div class="window-header p-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-[#5d4037] opacity-20"></div>
+                        <span class="text-[10px] font-bold uppercase">untitled_artwork.bmp</span>
+                    </div>
+                    <div class="flex gap-1">
+                        <div class="w-4 h-4 border border-[#5d4037] bg-white/50"></div>
+                        <div class="w-4 h-4 border border-[#5d4037] bg-white/50"></div>
+                        <div class="w-4 h-4 border border-[#5d4037] bg-[#d27e65] flex items-center justify-center text-[10px] text-white">×</div>
+                    </div>
+                </div>
+                <div id="canvas-container" class="flex-1 p-4 flex items-center justify-center overflow-auto">
+                    <canvas id="main-canvas" class="bg-white shadow-xl"></canvas>
+                </div>
+                <!-- Bottom Color Palette -->
+                <div class="border-t-2 border-[#5d4037] p-2 bg-[#fdf6e3] flex flex-wrap gap-1.5 items-center">
+                    <div class="text-[9px] font-bold mr-2 uppercase opacity-50">Palette:</div>
+                    <div id="palette-grid" class="flex flex-wrap gap-1">
+                        <!-- Swatches added via JS -->
+                    </div>
+                    <div class="w-px h-6 bg-[#5d4037] mx-2 opacity-20"></div>
+                    <input type="color" id="custom-color" class="w-6 h-6 border-none p-0 bg-transparent cursor-pointer">
+                </div>
+            </div>
+        </div>
+
+        <!-- Artistic Layer Decor -->
+        <div class="absolute bottom-10 right-10 z-20 pointer-events-none opacity-40 hover:opacity-100 transition-opacity">
+            <div class="bg-[#5d4037] text-white p-2 text-[8px] leading-tight rotate-1 shadow-lg border border-black">
+                DEBUG CONSOLE:<br>
+                > SYNCING DREAMS... OK<br>
+                > RENDER_TARGET: 0x821f<br>
+                > HELLO_WORLD
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal "Can you stay?" -->
+    <div id="welcome-modal" class="modal-overlay fixed inset-0 flex items-center justify-center z-[100]">
+        <div class="retro-border bg-[#fdf6e3] w-72 rotate-1 scale-100 transition-transform">
+            <div class="window-header p-1 flex justify-between items-center">
+                <span class="text-[10px] font-bold ml-1 uppercase">Message</span>
+                <button onclick="closeModal()" class="w-4 h-4 border border-[#5d4037] bg-[#d27e65] text-white flex items-center justify-center text-[8px]">×</button>
+            </div>
+            <div class="p-6 text-center flex flex-col items-center gap-4">
+                <p class="text-sm font-bold">Can you stay for a while?</p>
+                <p class="text-[10px] opacity-60">The digital wind is cold outside.</p>
+                <button onclick="closeModal()" class="bg-[#5d4037] text-white text-[10px] font-bold px-8 py-2 border-2 border-black shadow-[2px_2px_0px_0px_#000] active:translate-y-[2px] active:shadow-none transition-all">
+                    YES
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#fdf6e3] border-t-2 border-[#5d4037] px-4 py-1 text-[8px] font-bold flex justify-between items-center">
+        <div class="flex gap-4 opacity-50">
+            <span>READY</span>
+            <span id="coord-display">X: 0 Y: 0</span>
+        </div>
+        <div class="flex gap-2 items-center">
+            <span class="animate-pulse">●</span>
+            <span>SYSTEM CONNECTED</span>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('main-canvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('canvas-container');
+        const coordDisplay = document.getElementById('coord-display');
+        const paletteGrid = document.getElementById('palette-grid');
+        const colorPreview = document.getElementById('current-color-preview');
+        const brushSizeInput = document.getElementById('brush-size');
+        const customColorInput = document.getElementById('custom-color');
+
+        let isDrawing = false;
+        let tool = 'pencil';
+        let color = '#5d4037';
+        let startX, startY;
+        let snapshot;
+
+        let undoStack = [];
+        let redoStack = [];
+
+        const colors = [
+            '#2d1b10', '#5d4037', '#8d6e63', '#d27e65', '#e6b19d', 
+            '#f4d3c5', '#ffffff', '#ff5252', '#ffeb3b', '#4caf50', 
+            '#2196f3', '#9c27b0', '#795548', '#607d8b', '#000000', '#333333'
+        ];
+
+        function init() {
+            // Set canvas size
+            canvas.width = 800;
+            canvas.height = 600;
+            
+            // Initial background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            saveToHistory();
+
+            // Setup Palette
+            colors.forEach(c => {
+                const swatch = document.createElement('div');
+                swatch.className = 'color-swatch';
+                swatch.style.backgroundColor = c;
+                if(c === color) swatch.classList.add('active');
+                swatch.onclick = () => setColor(c, swatch);
+                paletteGrid.appendChild(swatch);
+            });
+
+            // Event Listeners
+            canvas.addEventListener('mousedown', startAction);
+            canvas.addEventListener('mousemove', performAction);
+            window.addEventListener('mouseup', stopAction);
+            
+            customColorInput.oninput = (e) => setColor(e.target.value);
+        }
+
+        function setTool(t) {
+            tool = t;
+            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-${t}`)?.classList.add('active');
+        }
+
+        function setColor(c, swatch = null) {
+            color = c;
+            colorPreview.style.backgroundColor = c;
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+            if(swatch) swatch.classList.add('active');
+        }
+
+        function startAction(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            startX = e.clientX - rect.left;
+            startY = e.clientY - rect.top;
+
+            ctx.beginPath();
+            ctx.lineWidth = brushSizeInput.value;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = tool === 'eraser' ? '#ffffff' : color;
+            
+            if (tool === 'pencil' || tool === 'eraser') {
+                ctx.moveTo(startX, startY);
+            } else {
+                // For shapes, save state
+                snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function performAction(e) {
+            const rect = canvas.getBoundingClientRect();
+            const currX = e.clientX - rect.left;
+            const currY = e.clientY - rect.top;
+            
+            coordDisplay.innerText = `X: ${Math.floor(currX)} Y: ${Math.floor(currY)}`;
+
+            if (!isDrawing) return;
+
+            if (tool === 'pencil' || tool === 'eraser') {
+                ctx.lineTo(currX, currY);
+                ctx.stroke();
+            } else {
+                // Shape previews
+                ctx.putImageData(snapshot, 0, 0);
+                ctx.beginPath();
+                ctx.lineWidth = brushSizeInput.value;
+                ctx.strokeStyle = color;
+
+                if (tool === 'line') {
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(currX, currY);
+                } else if (tool === 'rect') {
+                    ctx.strokeRect(startX, startY, currX - startX, currY - startY);
+                } else if (tool === 'circle') {
+                    const radius = Math.sqrt(Math.pow(currX - startX, 2) + Math.pow(currY - startY, 2));
+                    ctx.arc(startX, startY, radius, 0, 2 * Math.PI);
+                }
+                ctx.stroke();
+            }
+        }
+
+        function stopAction() {
+            if (isDrawing) {
+                isDrawing = false;
+                saveToHistory();
+            }
+        }
+
+        function saveToHistory() {
+            undoStack.push(canvas.toDataURL());
+            if (undoStack.length > 50) undoStack.shift();
+            redoStack = [];
+        }
+
+        function undo() {
+            if (undoStack.length <= 1) return;
+            redoStack.push(undoStack.pop());
+            const dataUrl = undoStack[undoStack.length - 1];
+            loadCanvasFromUrl(dataUrl);
+        }
+
+        function redo() {
+            if (redoStack.length === 0) return;
+            const dataUrl = redoStack.pop();
+            undoStack.push(dataUrl);
+            loadCanvasFromUrl(dataUrl);
+        }
+
+        function loadCanvasFromUrl(url) {
+            const img = new Image();
+            img.src = url;
+            img.onload = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+            }
+        }
+
+        function clearCanvas() {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            saveToHistory();
+        }
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = `ethereal_${Date.now()}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        function closeModal() {
+            document.getElementById('welcome-modal').classList.add('hidden');
+        }
+
+        // Init the app
+        window.onload = init;
+    </script>
+</body>
+</html>

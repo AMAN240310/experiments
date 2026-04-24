@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filum — Fine Thread Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAFDEE;
+    --navy: #1F3A4B;
+    --lime: #C2F84F;
+    --navy-light: #2d5268;
+    --muted: #8a9ba6;
+    --border: rgba(31,58,75,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--navy);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── SVG THREAD ── */
+  #thread-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+  }
+  #thread-path {
+    fill: none;
+    stroke: var(--lime);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    background: rgba(250,253,238,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lime); background: var(--navy); padding: 0 5px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--navy);
+    color: var(--cream) !important;
+    opacity: 1 !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+  }
+  .nav-cta:hover { background: var(--lime) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--muted);
+  }
+  h1.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 12vw, 160px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 40px;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--navy-light);
+  }
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .hero-desc {
+    max-width: 380px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--navy);
+    opacity: 0.65;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; flex-shrink: 0; }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--lime); color: var(--navy); transform: translateY(-2px); }
+  .btn-ghost {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-decoration: none;
+    opacity: 0.55;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost svg { transition: transform 0.2s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    right: 48px;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: var(--muted);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: var(--navy);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 40px 48px;
+    position: relative;
+    z-index: 2;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--lime);
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 6px;
+  }
+  .stat-divider { width: 1px; height: 60px; background: rgba(250,253,238,0.12); }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; }
+  .section-inner { padding: 120px 48px; position: relative; z-index: 2; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--muted);
+  }
+  h2.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+  h2.section-title em { font-style: italic; }
+
+  /* ── COLLECTIONS ── */
+  #collections { background: var(--cream); }
+  .collections-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    gap: 40px;
+  }
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .card {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--navy);
+  }
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .card:hover .card-bg { transform: scale(1.05); }
+  .card-1 .card-bg { background: linear-gradient(145deg, #2d5268 0%, #1a2f3d 100%); }
+  .card-2 .card-bg { background: linear-gradient(145deg, #3d6b4f 0%, #1F3A4B 100%); }
+  .card-3 .card-bg { background: linear-gradient(145deg, #4a3b5e 0%, #1F3A4B 100%); }
+
+  .card-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+  }
+  .card-content {
+    position: absolute;
+    inset: 0;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--cream);
+  }
+  .card-tag {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .card-price {
+    font-size: 13px;
+    opacity: 0.6;
+  }
+  .card-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: var(--lime);
+    color: var(--navy);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 100px;
+  }
+  .card-swatch {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(250,253,238,0.3);
+  }
+
+  /* ── STORY ── */
+  #story { background: var(--navy); color: var(--cream); }
+  #story .section-label { color: rgba(250,253,238,0.4); }
+  #story .section-label::before { background: rgba(250,253,238,0.3); }
+  #story h2.section-title { color: var(--cream); }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 64px;
+  }
+  .story-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    opacity: 0.65;
+    margin-bottom: 24px;
+  }
+  .story-text p strong {
+    color: var(--lime);
+    font-weight: 500;
+    opacity: 1;
+  }
+  .story-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: rgba(250,253,238,0.04);
+    border: 0.5px solid rgba(250,253,238,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .thread-demo {
+    width: 80%;
+    height: 80%;
+    position: relative;
+  }
+  .thread-demo svg { width: 100%; height: 100%; }
+  .story-tag-pill {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: var(--lime);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    border-radius: 100px;
+  }
+
+  /* ── PROCESS ── */
+  #process { background: var(--cream); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .process-step {
+    background: rgba(31,58,75,0.04);
+    padding: 40px 32px;
+    border: 0.5px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .process-step:hover { background: rgba(31,58,75,0.08); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 24px;
+    letter-spacing: -0.04em;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+  .step-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--navy);
+    opacity: 0.55;
+  }
+  .step-icon {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--navy);
+    padding: 32px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+  .marquee-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,253,238,0.3);
+    letter-spacing: -0.01em;
+  }
+  .marquee-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── TESTIMONIAL ── */
+  #testimonial {
+    background: var(--cream);
+    text-align: center;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--navy);
+    max-width: 800px;
+    margin: 0 auto 32px;
+  }
+  .testimonial-author {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .testimonial-author::before,
+  .testimonial-author::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--navy);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: 'FILUM';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(100px, 20vw, 260px);
+    font-weight: 300;
+    color: rgba(250,253,238,0.03);
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  #cta .section-inner { position: relative; z-index: 3; }
+  #cta .section-label { justify-content: center; }
+  #cta .section-label::before { display: none; }
+  #cta h2.section-title { color: var(--cream); margin: 0 auto 16px; }
+  #cta .cta-sub {
+    font-size: 16px;
+    color: rgba(250,253,238,0.45);
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+  .cta-form {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .cta-input {
+    flex: 1;
+    background: rgba(250,253,238,0.08);
+    border: 0.5px solid rgba(250,253,238,0.2);
+    border-radius: 100px;
+    padding: 16px 24px;
+    color: var(--cream);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-input::placeholder { color: rgba(250,253,238,0.3); }
+  .cta-input:focus { border-color: var(--lime); }
+  .btn-lime {
+    background: var(--lime);
+    color: var(--navy);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    white-space: nowrap;
+  }
+  .btn-lime:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 64px 48px 40px;
+    border-top: 0.5px solid rgba(250,253,238,0.08);
+    position: relative;
+    z-index: 2;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 64px;
+    gap: 40px;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .footer-brand span { color: var(--lime); }
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(250,253,238,0.35);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+  .footer-cols { display: flex; gap: 64px; }
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,253,238,0.35);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a {
+    font-size: 14px;
+    color: rgba(250,253,238,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--lime); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 0.5px solid rgba(250,253,238,0.08);
+  }
+  .footer-copy { font-size: 12px; color: rgba(250,253,238,0.25); letter-spacing: 0.04em; }
+  .footer-socials { display: flex; gap: 20px; }
+  .footer-socials a {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,253,238,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--lime); }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Filum<span>®</span></a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#cta" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<!-- THREAD SVG — positioned over full page -->
+<div style="position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:1;" id="thread-container">
+  <svg id="thread-svg" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+    <path id="thread-path" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag reveal">Est. 2019 — Fine Thread Co.</div>
+  <h1 class="hero-title reveal reveal-delay-1">
+    Thread<br><em>Woven</em><br>With<br>Purpose.
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc reveal reveal-delay-2">
+      Premium embroidery and weaving threads crafted for designers, artists, and makers who demand perfection in every stitch.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#collections" class="btn-primary">Explore Collections</a>
+      <a href="#story" class="btn-ghost">
+        Our Story
+        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">Scroll</div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat-item reveal">
+    <div class="stat-num">240+</div>
+    <div class="stat-label">Thread Colors</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">18k</div>
+    <div class="stat-label">Happy Makers</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Natural Fibres</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">6yr</div>
+    <div class="stat-label">In Business</div>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="section-inner">
+    <div class="collections-header">
+      <div>
+        <div class="section-label reveal">— Collections</div>
+        <h2 class="section-title reveal reveal-delay-1">Every colour.<br><em>Every texture.</em></h2>
+      </div>
+      <a href="#" class="btn-ghost reveal reveal-delay-2">
+        View All
+        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+    <div class="collections-grid">
+      <!-- Card 1 -->
+      <div class="card card-1 reveal">
+        <div class="card-bg">
+          <svg class="card-pattern" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="p1" width="20" height="20" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="10" x2="20" y2="10" stroke="white" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#p1)"/>
+          </svg>
+        </div>
+        <div class="card-badge">New Season</div>
+        <div class="card-content">
+          <div class="card-swatch">
+            <div class="swatch" style="background:#4a7fa5;"></div>
+            <div class="swatch" style="background:#6b9fbf;"></div>
+            <div class="swatch" style="background:#2d5268;"></div>
+            <div class="swatch" style="background:#8cb8d4;"></div>
+          </div>
+          <div class="card-tag">Silk Series</div>
+          <div class="card-name">Ocean Depth<br>Collection</div>
+          <div class="card-price">From $12 / spool</div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="card card-2 reveal reveal-delay-1">
+        <div class="card-bg">
+          <svg class="card-pattern" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="p2" width="15" height="15" patternUnits="userSpaceOnUse">
+                <circle cx="7.5" cy="7.5" r="1" fill="white"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#p2)"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <div class="card-swatch">
+            <div class="swatch" style="background:#c2f84f;"></div>
+            <div class="swatch" style="background:#8fc93a;"></div>
+            <div class="swatch" style="background:#5a8a1e;"></div>
+            <div class="swatch" style="background:#d4f879;"></div>
+          </div>
+          <div class="card-tag">Cotton Series</div>
+          <div class="card-name">Meadow<br>Botanics</div>
+          <div class="card-price">From $8 / spool</div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card card-3 reveal reveal-delay-2">
+        <div class="card-bg">
+          <svg class="card-pattern" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="p3" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M0 10 L10 0 L20 10 L10 20 Z" stroke="white" stroke-width="0.5" fill="none"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#p3)"/>
+          </svg>
+        </div>
+        <div class="card-badge">Bestseller</div>
+        <div class="card-content">
+          <div class="card-swatch">
+            <div class="swatch" style="background:#c09fdc;"></div>
+            <div class="swatch" style="background:#9a6fc0;"></div>
+            <div class="swatch" style="background:#7040a0;"></div>
+            <div class="swatch" style="background:#e0c8f0;"></div>
+          </div>
+          <div class="card-tag">Linen Series</div>
+          <div class="card-name">Dusk & Bloom<br>Naturals</div>
+          <div class="card-price">From $14 / spool</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span class="marquee-text">Natural Fibres</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Hand-Dyed Collections</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">240 Colours</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Ethically Sourced</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Artisan Craft</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Premium Quality</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Natural Fibres</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Hand-Dyed Collections</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">240 Colours</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Ethically Sourced</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Artisan Craft</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Premium Quality</span><span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="section-inner">
+    <div class="section-label reveal">— Our Story</div>
+    <h2 class="section-title reveal reveal-delay-1">Crafted with<br><em>intention.</em></h2>
+    <div class="story-grid">
+      <div class="story-text reveal reveal-delay-2">
+        <p>We started Filum in a small studio in rural Punjab, armed with little more than a love of colour and a deep respect for the makers who use our threads.</p>
+        <p>Every spool begins as a <strong>raw, natural fibre</strong> — silk, cotton, or linen — sourced from family-run farms who share our values. We reject synthetic shortcuts. We reject fast fashion's pace.</p>
+        <p>What emerges is a thread that holds colour longer, runs smoother through your needle, and connects the maker to the material in a way that synthetic alternatives never can.</p>
+        <a href="#" class="btn-primary" style="display:inline-flex;margin-top:16px;">Read Our Story</a>
+      </div>
+      <div class="story-visual reveal reveal-delay-3">
+        <!-- Decorative thread spool SVG -->
+        <div class="thread-demo">
+          <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Spool body -->
+            <ellipse cx="150" cy="90" rx="80" ry="22" fill="rgba(250,253,238,0.08)" stroke="rgba(250,253,238,0.2)" stroke-width="1"/>
+            <rect x="70" y="90" width="160" height="120" fill="rgba(250,253,238,0.04)" stroke="rgba(250,253,238,0.1)" stroke-width="1"/>
+            <ellipse cx="150" cy="210" rx="80" ry="22" fill="rgba(250,253,238,0.08)" stroke="rgba(250,253,238,0.2)" stroke-width="1"/>
+            <!-- Thread layers -->
+            <ellipse cx="150" cy="100" rx="68" ry="18" stroke="#C2F84F" stroke-width="1.5" opacity="0.6"/>
+            <ellipse cx="150" cy="112" rx="72" ry="19" stroke="#C2F84F" stroke-width="1.5" opacity="0.5"/>
+            <ellipse cx="150" cy="124" rx="74" ry="20" stroke="#C2F84F" stroke-width="2" opacity="0.7"/>
+            <ellipse cx="150" cy="136" rx="75" ry="20" stroke="#C2F84F" stroke-width="2" opacity="0.8"/>
+            <ellipse cx="150" cy="148" rx="75" ry="20" stroke="#C2F84F" stroke-width="2" opacity="0.9"/>
+            <ellipse cx="150" cy="160" rx="74" ry="20" stroke="#C2F84F" stroke-width="2" opacity="0.8"/>
+            <ellipse cx="150" cy="172" rx="72" ry="19" stroke="#C2F84F" stroke-width="1.5" opacity="0.6"/>
+            <ellipse cx="150" cy="184" rx="68" ry="18" stroke="#C2F84F" stroke-width="1.5" opacity="0.4"/>
+            <!-- Trailing thread -->
+            <path d="M226 148 Q260 130 270 80 Q280 30 240 20" stroke="#C2F84F" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.4"/>
+            <!-- Center hole -->
+            <ellipse cx="150" cy="150" rx="12" ry="4" fill="rgba(250,253,238,0.1)" stroke="rgba(250,253,238,0.3)" stroke-width="0.5"/>
+          </svg>
+        </div>
+        <div class="story-tag-pill">100% Natural Fibres</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-label reveal">— The Process</div>
+    <h2 class="section-title reveal reveal-delay-1">How thread<br><em>becomes art.</em></h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="5" stroke="#1F3A4B" stroke-width="1.5"/>
+            <path d="M8 5v3l2 1" stroke="#1F3A4B" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="step-num">01</div>
+        <div class="step-title">Natural Sourcing</div>
+        <div class="step-desc">We partner exclusively with certified organic farms across India and Sri Lanka to source raw silk, cotton, and linen fibres.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+            <path d="M3 13 C3 8 8 3 13 3" stroke="#1F3A4B" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="13" cy="3" r="2" fill="#1F3A4B"/>
+          </svg>
+        </div>
+        <div class="step-num">02</div>
+        <div class="step-title">Spinning & Twisting</div>
+        <div class="step-desc">Raw fibres are spun to our exact tension specifications, creating a thread that runs smoothly and holds up to intensive work.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+            <rect x="3" y="7" width="10" height="6" rx="1" stroke="#1F3A4B" stroke-width="1.5"/>
+            <path d="M5 7V5a3 3 0 016 0v2" stroke="#1F3A4B" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="step-num">03</div>
+        <div class="step-title">Hand Dyeing</div>
+        <div class="step-desc">Each colourway is dyed in small batches using plant-based and low-impact dyes, achieving colour depth that machines can't replicate.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+            <path d="M8 2l1.5 4h4L10 9l1.5 4L8 11l-3.5 2L6 9 2.5 6h4z" stroke="#1F3A4B" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="step-num">04</div>
+        <div class="step-title">Quality & Spooling</div>
+        <div class="step-desc">Every spool is hand-checked for tension, colour consistency, and knot-free continuity before being wound and packaged for dispatch.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label reveal" style="justify-content:center;">— Makers Say</div>
+    <blockquote class="testimonial-quote reveal reveal-delay-1">
+      "Filum threads transformed my embroidery. The colour saturation holds wash after wash, and the way the thread glides — it's the difference between a tool and an instrument."
+    </blockquote>
+    <div class="testimonial-author reveal reveal-delay-2">
+      Priya Mehta — Award-winning Textile Artist, London
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <div class="section-label reveal">— Stay Connected</div>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">
+      Join the<br><em>thread.</em>
+    </h2>
+    <p class="cta-sub reveal reveal-delay-2">
+      New collections, maker stories, and early access to limited dye runs — delivered to your inbox.
+    </p>
+    <div class="cta-form reveal reveal-delay-3">
+      <input type="email" class="cta-input" placeholder="your@email.com">
+      <button class="btn-lime">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Fil<span>um</span></div>
+      <div class="footer-tagline">Fine Thread Co. — Est. 2019, Punjab, India</div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Silk Series</a></li>
+          <li><a href="#">Cotton Series</a></li>
+          <li><a href="#">Linen Series</a></li>
+          <li><a href="#">Gift Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Wholesale</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Filum Fine Thread Co. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Ravelry</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── SVG THREAD PATH ──
+  const svg = document.getElementById('thread-svg');
+  const path = document.getElementById('thread-path');
+
+  function buildPath() {
+    const W = window.innerWidth;
+    const H = document.body.scrollHeight;
+    svg.setAttribute('height', H);
+    svg.setAttribute('width', W);
+
+    const cx = W * 0.72;
+    const amp = W * 0.18;
+
+    // Build a sinuous vertical path through the full page height
+    let d = `M ${cx} 0 `;
+    const waves = Math.ceil(H / 600);
+    for(let i = 0; i < waves; i++) {
+      const y1 = (i + 0.33) * 600;
+      const y2 = (i + 0.67) * 600;
+      const yn = (i + 1) * 600;
+      const side = i % 2 === 0 ? 1 : -1;
+      d += `C ${cx + side*amp*1.8} ${y1}, ${cx - side*amp*1.2} ${y2}, ${cx} ${yn} `;
+    }
+
+    path.setAttribute('d', d);
+    path.setAttribute('stroke', '#C2F84F');
+    path.setAttribute('stroke-width', '2.5');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-linecap', 'round');
+
+    // Set initial dasharray
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len * 0.8;
+  }
+
+  function updatePath() {
+    const len = path.getTotalLength();
+    const scrolled = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    const progress = Math.min(1, scrolled / maxScroll);
+    // Animate from 80% offset down to 0 (fully drawn)
+    path.style.strokeDashoffset = len * (0.8 - progress * 0.8);
+    path.style.opacity = 0.55 + progress * 0.3;
+  }
+
+  buildPath();
+  window.addEventListener('scroll', updatePath, { passive: true });
+  window.addEventListener('resize', () => { buildPath(); updatePath(); });
+  updatePath();
+})();
+</script>
+</body>
+</html>
