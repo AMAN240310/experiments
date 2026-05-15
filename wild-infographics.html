@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Infographics — Interesting Animals of the World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;
+  --bg2:#0a0f1a;
+  --bg3:#0d1422;
+  --card:#0c1220;
+  --card2:#111827;
+  --cyan:#00e5ff;
+  --green:#39ff14;
+  --amber:#ffb300;
+  --pink:#ff2d6b;
+  --purple:#b14aed;
+  --text:#dde3f0;
+  --text2:#8a96b0;
+  --border:rgba(0,229,255,0.12);
+  --border2:rgba(0,229,255,0.25);
+  --font-head:'Orbitron',sans-serif;
+  --font-body:'Rajdhani',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.3);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,8,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-head);font-size:1.1rem;color:var(--cyan);letter-spacing:2px;font-weight:700;text-decoration:none}
+.nav-logo span{color:var(--text2);font-weight:400}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;letter-spacing:1px;font-weight:500;transition:color .3s;text-transform:uppercase}
+.nav-links a:hover{color:var(--cyan)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:5rem}
+#hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);background-size:60px 60px;z-index:1}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:860px;padding:0 2rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;border:1px solid var(--border2);padding:.4rem 1rem;border-radius:100px}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1.hero-title{font-family:var(--font-head);font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-1px}
+h1.hero-title .line1{color:var(--text);display:block}
+h1.hero-title .line2{color:var(--cyan);display:block;text-shadow:0 0 40px rgba(0,229,255,0.4)}
+.hero-sub{font-size:1.15rem;color:var(--text2);max-width:560px;margin:0 auto 2.5rem;line-height:1.7;font-weight:400}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;background:var(--cyan);color:#000;font-family:var(--font-head);font-size:.85rem;font-weight:700;letter-spacing:2px;padding:.9rem 2.2rem;border-radius:4px;cursor:pointer;border:none;text-decoration:none;transition:all .3s;text-transform:uppercase}
+.hero-cta:hover{background:#fff;transform:translateY(-2px);box-shadow:0 0 30px rgba(0,229,255,0.5)}
+.hero-cta svg{width:16px;height:16px;transition:transform .3s}
+.hero-cta:hover svg{transform:translateX(4px)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--cyan)}
+.hero-stat .lbl{font-size:.8rem;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-top:.2rem}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text2);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;animation:float 2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+.hero-scroll-arrow{width:20px;height:20px;border-right:2px solid var(--text2);border-bottom:2px solid var(--text2);transform:rotate(45deg)}
+
+/* SECTION STRUCTURE */
+section{padding:5rem 2rem}
+.section-inner{max-width:1300px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-eyebrow{font-family:var(--font-mono);font-size:.7rem;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;margin-bottom:.8rem}
+.section-title{font-family:var(--font-head);font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:700;color:var(--text);margin-bottom:1rem}
+.section-desc{color:var(--text2);max-width:560px;margin:0 auto;font-size:1rem}
+
+/* FILTER BAR */
+#explorer{background:var(--bg2)}
+.filter-bar{display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text2);pointer-events:none}
+#search{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem .8rem 3rem;color:var(--text);font-family:var(--font-body);font-size:1rem;outline:none;transition:border-color .3s}
+#search::placeholder{color:var(--text2)}
+#search:focus{border-color:var(--cyan)}
+.filter-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text2);font-family:var(--font-body);font-size:.8rem;padding:.35rem .9rem;border-radius:100px;transition:all .25s;letter-spacing:.5px;font-weight:500}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+.chip.active{background:var(--cyan);border-color:var(--cyan);color:#000;font-weight:700}
+.filter-label{font-family:var(--font-mono);font-size:.7rem;color:var(--text2);letter-spacing:2px;text-transform:uppercase;align-self:center;white-space:nowrap}
+.filter-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.animal-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .35s;position:relative;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.animal-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 30px rgba(0,229,255,0.07)}
+.card-banner{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-banner-icon{font-size:5rem;line-height:1;filter:drop-shadow(0 0 20px rgba(0,0,0,.5));transition:transform .4s}
+.animal-card:hover .card-banner-icon{transform:scale(1.1)}
+.card-banner-glow{position:absolute;inset:0;opacity:.15;transition:opacity .4s}
+.animal-card:hover .card-banner-glow{opacity:.25}
+.card-accent-line{height:2px;width:100%}
+.card-body{padding:1.25rem 1.5rem 1.5rem}
+.card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.tag{font-size:.65rem;font-family:var(--font-mono);letter-spacing:1px;padding:.25rem .6rem;border-radius:100px;font-weight:500;text-transform:uppercase}
+.card-name{font-family:var(--font-head);font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:.25rem;letter-spacing:.5px}
+.card-sci{font-family:var(--font-mono);font-size:.7rem;color:var(--text2);margin-bottom:.9rem;font-style:italic}
+.card-facts{list-style:none;margin-bottom:1rem}
+.card-facts li{display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;color:var(--text2);padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.card-facts li:last-child{border-bottom:none}
+.fact-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:.45rem}
+.card-superpower{border-top:1px solid var(--border);padding-top:.9rem;margin-top:.2rem}
+.sp-label{font-family:var(--font-mono);font-size:.65rem;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;margin-bottom:.35rem}
+.sp-text{font-size:.88rem;color:var(--text);font-weight:500;line-height:1.5}
+.card-explore-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:1rem;padding:.65rem;border:1px solid var(--border2);border-radius:8px;background:transparent;color:var(--cyan);font-family:var(--font-body);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;letter-spacing:.5px}
+.card-explore-btn:hover{background:rgba(0,229,255,0.08);border-color:var(--cyan)}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:4rem;color:var(--text2);font-size:1rem;grid-column:1/-1}
+.no-results svg{width:48px;height:48px;color:var(--border2);margin-bottom:1rem}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--card2);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;position:relative;transform:scale(.94) translateY(16px);transition:transform .35s;box-shadow:0 40px 100px rgba(0,0,0,.8)}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-header{position:relative;height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:20px 20px 0 0}
+.modal-header-icon{font-size:7rem;filter:drop-shadow(0 0 30px rgba(0,0,0,.6));z-index:1;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;z-index:2;background:rgba(0,0,0,.5);border:1px solid var(--border);color:var(--text2);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .3s;flex-shrink:0}
+.modal-close:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.modal-body{padding:2rem}
+.modal-top{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:start;margin-bottom:2rem}
+.modal-name{font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.modal-sci{font-family:var(--font-mono);font-size:.8rem;color:var(--text2);font-style:italic;margin-bottom:.8rem}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.modal-habitat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.2rem;font-size:.85rem;color:var(--text2);display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.modal-habitat strong{color:var(--text)}
+
+.modal-sections{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+@media(max-width:600px){.modal-sections{grid-template-columns:1fr}.modal-top{grid-template-columns:1fr}}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.modal-box h3{font-family:var(--font-mono);font-size:.7rem;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem}
+.modal-box ul{list-style:none}
+.modal-box ul li{font-size:.88rem;color:var(--text2);padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;gap:.6rem;align-items:flex-start}
+.modal-box ul li:last-child{border-bottom:none}
+.modal-box ul li::before{content:'→';color:var(--cyan);font-size:.7rem;margin-top:.2rem;flex-shrink:0}
+.adaptation-text{font-size:.9rem;color:var(--text2);line-height:1.7}
+.adaptation-text strong{color:var(--text);font-weight:600}
+
+.stats-section{margin-bottom:2rem}
+.stats-section h3{font-family:var(--font-mono);font-size:.7rem;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.2rem}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:500px){.stat-row{grid-template-columns:1fr}}
+.stat-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.stat-label{font-family:var(--font-mono);font-size:.68rem;color:var(--text2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.6rem}
+.stat-bar-wrap{height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;margin-bottom:.4rem}
+.stat-bar{height:100%;border-radius:3px;transition:width 1s ease}
+.stat-value{font-family:var(--font-head);font-size:.9rem;font-weight:700;text-align:right}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:3rem 2rem}
+.footer-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem}
+@media(max-width:600px){.footer-inner{grid-template-columns:1fr;text-align:center}}
+.footer-brand{font-family:var(--font-head);font-size:1.1rem;color:var(--cyan);letter-spacing:2px;font-weight:700;margin-bottom:.5rem}
+.footer-tagline{font-size:.85rem;color:var(--text2);max-width:400px;line-height:1.6}
+.footer-tagline em{color:var(--cyan);font-style:normal}
+.footer-right{text-align:right}
+.footer-badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);padding:.5rem 1rem;border-radius:100px;font-family:var(--font-mono);font-size:.7rem;color:var(--text2);letter-spacing:1px}
+.footer-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+
+/* UTILITIES */
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">WILD<span>INFOGRAPHICS</span></a>
+  <ul class="nav-links">
+    <li><a href="#explorer">Explore</a></li>
+    <li><a href="#explorer">Animals</a></li>
+    <li><a href="#footer">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Biosphere Intelligence</div>
+    <h1 class="hero-title">
+      <span class="line1">Interesting Animals</span>
+      <span class="line2">of the World</span>
+    </h1>
+    <p class="hero-sub">Discover Earth's most extraordinary creatures through cinematic infographic cards — their adaptations, superpowers, and the science that makes them remarkable.</p>
+    <a href="#explorer" class="hero-cta">
+      Explore Animals
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">10</div><div class="lbl">Species</div></div>
+      <div class="hero-stat"><div class="num">50+</div><div class="lbl">Facts</div></div>
+      <div class="hero-stat"><div class="num">7</div><div class="lbl">Biomes</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section id="explorer">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// Field Database</div>
+      <h2 class="section-title">Animal Explorer</h2>
+      <p class="section-desc">Browse, search, and filter Earth's most fascinating creatures. Click any card to unlock its full infographic profile.</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search" placeholder="Search animals by name or ability…">
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Filter:</span>
+        <div class="filter-chips" id="filter-chips"></div>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">WILD INFOGRAPHICS</div>
+      <p class="footer-tagline">Science is the art of seeing what others overlook. Every creature is a masterpiece of <em>evolutionary engineering</em> — sculpted by millions of years of pressure, ingenuity, and survival.</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-badge">System Online · 10 Species Indexed</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ANIMALS = [
+  {
+    id:'octopus',
+    name:'Octopus',
+    sci:'Octopus vulgaris',
+    emoji:'🐙',
+    color:'#7c3aed',
+    accentGrad:'linear-gradient(135deg,#3b1a6e,#1a0838)',
+    tags:['Intelligence','Camouflage','Deep Sea','Mollusc'],
+    tagColors:{'Intelligence':'#b14aed','Camouflage':'#39ff14','Deep Sea':'#0ea5e9','Mollusc':'#6366f1'},
+    facts:['Has 9 brains — one central + one per arm','Can change color/texture in 0.3 seconds','Arms act autonomously even severed','Can open jars and solve puzzles','Has blue copper-based blood'],
+    superpower:'Chromatophore cloaking — skin cells expand and contract to match any background pattern in milliseconds.',
+    habitat:'Tropical & temperate ocean floors worldwide',
+    adaptation:'Octopuses possess a distributed nervous system where two-thirds of neurons live in the arms, allowing each limb to taste, feel, and react independently. Their **skin-based camouflage** involves three layers: chromatophores (color), iridophores (iridescence), and papillae (texture) — a 3D display built into living tissue.',
+    funFacts:['Can edit their own RNA to adapt to temperature','Can regrow lost arms completely','Ink contains tyrosinase to disorient predators'],
+    filters:['deep-sea','intelligence','extreme-adaptation'],
+    stats:{intelligence:96,rarity:45,adaptation:98,visual:95}
+  },
+  {
+    id:'axolotl',
+    name:'Axolotl',
+    sci:'Ambystoma mexicanum',
+    emoji:'🦎',
+    color:'#ec4899',
+    accentGrad:'linear-gradient(135deg,#4a1942,#1a0530)',
+    tags:['Regeneration','Amphibian','Rare Species','Neoteny'],
+    tagColors:{'Regeneration':'#39ff14','Amphibian':'#00e5ff','Rare Species':'#ff2d6b','Neoteny':'#ffb300'},
+    facts:['Regenerates limbs, organs, even parts of its brain','Retains larval features its entire life (neoteny)','Can heal its heart and spinal cord','Native only to Lake Xochimilco, Mexico','Up to 1000× more radiation resistant than humans'],
+    superpower:'Full biological regeneration — can regrow entire limbs with perfect nerves, bone, and muscle in weeks.',
+    habitat:'Lake Xochimilco canals, Mexico City',
+    adaptation:'The axolotl achieves regeneration through **dedifferentiation** — mature cells revert to stem-cell-like states at wound sites, then rebuild any tissue type needed. Unlike mammals, axolotls suppress scar formation, replacing it with perfect functional tissue. Scientists study them to unlock potential human regenerative medicine.',
+    funFacts:['Genome is 10× larger than a human genome','Can accept organ transplants from other salamanders','Critically endangered — fewer than 1,000 wild individuals'],
+    filters:['amphibian','rare-species','extreme-adaptation'],
+    stats:{intelligence:38,rarity:94,adaptation:100,visual:88}
+  },
+  {
+    id:'platypus',
+    name:'Platypus',
+    sci:'Ornithorhynchus anatinus',
+    emoji:'🦆',
+    color:'#d97706',
+    accentGrad:'linear-gradient(135deg,#451a03,#1c0d00)',
+    tags:['Electroreception','Mammal','Egg-Laying','Venomous'],
+    tagColors:{'Electroreception':'#00e5ff','Mammal':'#ffb300','Egg-Laying':'#39ff14','Venomous':'#ff2d6b'},
+    facts:['One of only 5 egg-laying mammal species','Has ~40,000 electroreceptors in its bill','Males produce venom strong enough to kill a dog','Glows blue-green under UV light','No stomach — food goes directly to intestine'],
+    superpower:'Electroreception — detects the electric fields of prey\'s muscles in murky water with eyes and ears sealed shut.',
+    habitat:'Eastern Australian freshwater rivers & lakes',
+    adaptation:'The platypus bill is arguably the most sensitive sensory organ in the animal kingdom. **Electroreceptors** detect micro-volt electrical signals from muscle contractions, while **mechanoreceptors** detect water pressure changes. The brain devotes more neurons to the bill than to the entire body — a biological sonar system.',
+    funFacts:['Fossil record dates back 110 million years','Has 10 sex chromosomes vs. human\'s 2','Produces milk through skin pores, not nipples'],
+    filters:['mammal','extreme-adaptation'],
+    stats:{intelligence:55,rarity:72,adaptation:97,visual:90}
+  },
+  {
+    id:'blobfish',
+    name:'Blobfish',
+    sci:'Psychrolutes marcidus',
+    emoji:'🐟',
+    color:'#64748b',
+    accentGrad:'linear-gradient(135deg,#1a2535,#0a0f1a)',
+    tags:['Deep Sea','Rare Species','Pressure Adaptation'],
+    tagColors:{'Deep Sea':'#0ea5e9','Rare Species':'#ff2d6b','Pressure Adaptation':'#a78bfa'},
+    facts:['Lives 900–1200m below sea surface','Flesh is mostly gelatinous jelly-like matter','Barely denser than water — floats without swimming','Has no swim bladder or muscles','Appears "blobby" only at surface pressure'],
+    superpower:'Pressure mastery — body chemistry evolved to function perfectly at 120× surface atmospheric pressure.',
+    habitat:'Deep waters off Australia, New Zealand & Tasmania',
+    adaptation:'At depth, the blobfish looks like a normal fish. Its gelatinous body has **density just below water** — eliminating the need to swim against gravity. At surface pressure, the structure collapses. The body\'s chemistry replaces protein-based muscles with pressurized gel that works only under extreme compression.',
+    funFacts:['First video of living blobfish only captured in 2019','Sits on the seafloor and waits for food to drift by','Voted World\'s Ugliest Animal in 2013 (unfairly)'],
+    filters:['deep-sea','rare-species','extreme-adaptation'],
+    stats:{intelligence:12,rarity:88,adaptation:92,visual:99}
+  },
+  {
+    id:'okapi',
+    name:'Okapi',
+    sci:'Okapia johnstoni',
+    emoji:'🦓',
+    color:'#7c5c2e',
+    accentGrad:'linear-gradient(135deg,#2d1b06,#1a0e00)',
+    tags:['Mammal','Rare Species','Cryptic Species'],
+    tagColors:{'Mammal':'#ffb300','Rare Species':'#ff2d6b','Cryptic Species':'#39ff14'},
+    facts:['Closest living relative of the giraffe','Tongue is 18 inches long — can clean its own ears','Stripes on legs break up outline in forest light','Unknown to Western science until 1901','Makes ultrasonic sounds below human hearing'],
+    superpower:'Infrasound communication — sends low-frequency calls through dense Congo rainforest canopy undetected by predators.',
+    habitat:'Ituri Rainforest, Democratic Republic of Congo',
+    adaptation:'The okapi\'s **striped hindquarters** serve as a follow-me signal for calves in near-zero-visibility forest. Unlike zebras, the stripes vanish at the body — a precise camouflage calculation. Its **prehensile tongue** is long enough to reach orbital bones, and uses it to strip leaves with surgical precision.',
+    funFacts:['Calves produce no scent for weeks to avoid predators','Females are larger than males','Was called "African unicorn" by early explorers'],
+    filters:['mammal','rare-species'],
+    stats:{intelligence:52,rarity:85,adaptation:74,visual:87}
+  },
+  {
+    id:'goblin-shark',
+    name:'Goblin Shark',
+    sci:'Mitsukurina owstoni',
+    emoji:'🦈',
+    color:'#db2777',
+    accentGrad:'linear-gradient(135deg,#4a0520,#1a0010)',
+    tags:['Deep Sea','Rare Species','Jaw Adaptation'],
+    tagColors:{'Deep Sea':'#0ea5e9','Rare Species':'#ff2d6b','Jaw Adaptation':'#ffb300'},
+    facts:['Jaws can project forward 9cm to snatch prey','Only shark with a snout-based electrical sensing rostrum','Translucent pink skin shows blood vessels beneath','Lives 270m–1300m deep','Known from fewer than 50 specimens ever recorded'],
+    superpower:'Slingshot jaw — launches its entire jaw apparatus forward at high speed to catch agile prey in total darkness.',
+    habitat:'Deep ocean floors globally, Atlantic & Pacific',
+    adaptation:'The goblin shark\'s rostrum is lined with **ampullae of Lorenzini** — electroreceptor gel-filled pores that detect the heartbeat of prey from meters away. When close enough, a specialized **jaw ligament system** acts like a spring, hurling the jaw forward with extraordinary acceleration — a two-stage hunting system.',
+    funFacts:['Fossil lineage unchanged for 125 million years','Can detect 1 billionth of a volt in electrical field','First living specimen filmed in 2008'],
+    filters:['deep-sea','rare-species','extreme-adaptation'],
+    stats:{intelligence:35,rarity:92,adaptation:95,visual:98}
+  },
+  {
+    id:'bullet-ant',
+    name:'Bullet Ant',
+    sci:'Paraponera clavata',
+    emoji:'🐜',
+    color:'#16a34a',
+    accentGrad:'linear-gradient(135deg,#052e16,#01160a)',
+    tags:['Insect','Extreme Adaptation','Venom','Strength'],
+    tagColors:{'Insect':'#39ff14','Extreme Adaptation':'#ffb300','Venom':'#ff2d6b','Strength':'#00e5ff'},
+    facts:['Sting rated #1 on Schmidt Sting Pain Index','Pain described as "walking on burning coals" for 24h','Can carry 50× its own body weight','Workers live 90 days; queens up to 20 years','Venom contains poneratoxin, a neurotoxin'],
+    superpower:'Poneratoxin venom — causes intense, unrelenting pain for 24 hours with no lasting tissue damage. The most painful sting of any insect.',
+    habitat:'Lowland tropical rainforests of Central & South America',
+    adaptation:'Poneratoxin disrupts **sodium ion channels** in nerve cells, causing continuous, involuntary firing. Unlike most venoms designed to kill, bullet ant venom is a pure pain signal — almost certainly evolved as a **deterrence system** rather than a killing weapon. The pain response is so universal it crosses species barriers reliably.',
+    funFacts:['Sateré-Mawé tribes use gloves filled with ants as manhood ritual','Produces formic acid as secondary chemical weapon','Colony queens can start new nests without workers'],
+    filters:['insect','extreme-adaptation'],
+    stats:{intelligence:42,rarity:40,adaptation:89,visual:70}
+  },
+  {
+    id:'pink-dolphin',
+    name:'Pink River Dolphin',
+    sci:'Inia geoffrensis',
+    emoji:'🐬',
+    color:'#ec4899',
+    accentGrad:'linear-gradient(135deg,#4a0630,#1a0018)',
+    tags:['Mammal','Rare Species','Intelligence','River'],
+    tagColors:{'Mammal':'#ffb300','Rare Species':'#ff2d6b','Intelligence':'#b14aed','River':'#00e5ff'},
+    facts:['Brain capacity 40% larger than humans','Neck vertebrae unfused — can turn head 180°','Pink color intensifies with age and excitement','Only cetacean to enter Amazon river systems','Uses sonar 10× more powerful than bottlenose dolphins'],
+    superpower:'Hyper-flexible neck — turns head 180° to hunt fish through flooded forest root systems that no other dolphin can navigate.',
+    habitat:'Amazon & Orinoco river basins, South America',
+    adaptation:'The boto\'s unfused cervical vertebrae — unique among dolphins — allow **full head rotation**, critical for hunting in flooded forest undergrowth. Its **echolocation frequency** is adapted for freshwater acoustics, and its narrow, elongated rostrum can root through sediment like a probe. The pink color comes from blood capillaries visible through thin skin.',
+    funFacts:['Folklore says they transform into humans at night','Population declined 94% in 20 years','Can inflate mouth to catch prey hiding in crevices'],
+    filters:['mammal','rare-species','intelligence'],
+    stats:{intelligence:88,rarity:78,adaptation:82,visual:82}
+  },
+  {
+    id:'star-nosed-mole',
+    name:'Star-Nosed Mole',
+    sci:'Condylura cristata',
+    emoji:'⭐',
+    color:'#f59e0b',
+    accentGrad:'linear-gradient(135deg,#451a00,#1a0a00)',
+    tags:['Mammal','Extreme Adaptation','Touch Sensor','Speed'],
+    tagColors:{'Mammal':'#ffb300','Extreme Adaptation':'#ffb300','Touch Sensor':'#00e5ff','Speed':'#39ff14'},
+    facts:['22 fleshy tentacles on nose with 25,000 receptors','Fastest eater on Earth — 8ms per prey item','Can smell underwater by exhaling/inhaling bubbles','Nose has 6× more nerve endings than a human hand','Can detect seismic vibrations in tunnels'],
+    superpower:'Eimer\'s organs — 25,000 mechanoreceptors on its nose create a high-resolution touch map of its environment 8× more sensitive than a human fingertip.',
+    habitat:'Wetlands & moist soil of Eastern North America',
+    adaptation:'The star-nosed mole\'s 22 tentacles are covered in **Eimer\'s organs** — specialized sensory structures that detect texture, pressure, and electrical fields. The star is controlled by more brain neurons than any equivalent body part in any mammal. It processes touch information **faster than the nervous system can consciously experience** — pure reflex hunting at the limit of neuroscience.',
+    funFacts:['Nose star moves at 25 times per second while hunting','Stores fat in tail for winter like a squirrel','Can navigate tunnels in total darkness at full speed'],
+    filters:['mammal','extreme-adaptation'],
+    stats:{intelligence:58,rarity:62,adaptation:99,visual:96}
+  },
+  {
+    id:'immortal-jellyfish',
+    name:'Immortal Jellyfish',
+    sci:'Turritopsis dohrnii',
+    emoji:'🪼',
+    color:'#06b6d4',
+    accentGrad:'linear-gradient(135deg,#0a1a35,#000a1a)',
+    tags:['Extreme Adaptation','Deep Sea','Biological Immortality'],
+    tagColors:{'Extreme Adaptation':'#ffb300','Deep Sea':'#0ea5e9','Biological Immortality':'#39ff14'},
+    facts:['Only organism that can fully reverse its aging process','Reverts from adult to juvenile state when stressed','Theoretically immortal — can cycle indefinitely','Only 4.5mm wide fully grown','Has spread globally by stowing away in ship ballast water'],
+    superpower:'Transdifferentiation — any mature cell can rewrite its identity and become a different cell type, allowing complete biological age reversal.',
+    habitat:'Mediterranean Sea, origin — now globally invasive',
+    adaptation:'Turritopsis dohrnii undergoes **transdifferentiation** — its cells don\'t just revert, they switch type entirely. A muscle cell becomes a nerve cell. A skin cell becomes a muscle cell. The entire organism resets its developmental clock. This is not repair — it\'s **complete biological re-genesis**. Scientists study it as a model for cancer, aging, and stem cell research.',
+    funFacts:['A single jellyfish can restart the cycle thousands of times','Currently invading global oceans — potential ecological crisis','Could theoretically never die of old age'],
+    filters:['deep-sea','extreme-adaptation','rare-species'],
+    stats:{intelligence:5,rarity:95,adaptation:100,visual:88}
+  }
+];
+
+const ALL_FILTERS = [
+  {id:'all',label:'All Animals'},
+  {id:'deep-sea',label:'Deep Sea'},
+  {id:'mammal',label:'Mammal'},
+  {id:'insect',label:'Insect'},
+  {id:'amphibian',label:'Amphibian'},
+  {id:'intelligence',label:'Intelligence'},
+  {id:'extreme-adaptation',label:'Extreme Adaptation'},
+  {id:'rare-species',label:'Rare Species'}
+];
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+function getTagStyle(tag, tagColors) {
+  const col = tagColors[tag] || '#64748b';
+  return `background:${col}22;color:${col};border:1px solid ${col}44`;
+}
+
+function renderCards() {
+  const grid = document.getElementById('cards-grid');
+  let filtered = ANIMALS.filter(a => {
+    const matchSearch = !searchQuery || 
+      a.name.toLowerCase().includes(searchQuery) || 
+      a.sci.toLowerCase().includes(searchQuery) ||
+      a.tags.some(t => t.toLowerCase().includes(searchQuery)) ||
+      a.superpower.toLowerCase().includes(searchQuery);
+    const matchFilter = activeFilter === 'all' || a.filters.includes(activeFilter);
+    return matchSearch && matchFilter;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="no-results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><p>No animals match your search. Try different filters.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((a, i) => `
+    <div class="animal-card" data-id="${a.id}" style="animation-delay:${i * 0.07}s" onclick="openModal('${a.id}')">
+      <div class="card-banner" style="background:${a.accentGrad}">
+        <div class="card-banner-glow" style="background:radial-gradient(circle,${a.color}60 0%,transparent 70%)"></div>
+        <div class="card-banner-icon">${a.emoji}</div>
+      </div>
+      <div class="card-accent-line" style="background:linear-gradient(90deg,${a.color},transparent)"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          ${a.tags.slice(0,3).map(t => `<span class="tag" style="${getTagStyle(t, a.tagColors)}">${t}</span>`).join('')}
+        </div>
+        <div class="card-name">${a.name}</div>
+        <div class="card-sci">${a.sci}</div>
+        <ul class="card-facts">
+          ${a.facts.slice(0,4).map(f => `
+            <li><span class="fact-dot" style="background:${a.color}"></span><span>${f}</span></li>
+          `).join('')}
+        </ul>
+        <div class="card-superpower">
+          <div class="sp-label">⚡ Superpower</div>
+          <div class="sp-text">${a.superpower.substring(0,90)}${a.superpower.length>90?'…':''}</div>
+        </div>
+        <button class="card-explore-btn">
+          View Full Profile
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getStatColor(val) {
+  if (val >= 90) return '#39ff14';
+  if (val >= 70) return '#00e5ff';
+  if (val >= 50) return '#ffb300';
+  return '#ff2d6b';
+}
+
+function openModal(id) {
+  const a = ANIMALS.find(x => x.id === id);
+  if (!a) return;
+  const overlay = document.getElementById('modal-overlay');
+  const content = document.getElementById('modal-content');
+
+  content.innerHTML = `
+    <div class="modal-header" style="background:${a.accentGrad}">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle,${a.color}40 0%,transparent 70%)"></div>
+      <div class="modal-header-icon">${a.emoji}</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div style="height:3px;background:linear-gradient(90deg,${a.color},${a.color}44,transparent)"></div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div>
+          <div class="modal-name">${a.name}</div>
+          <div class="modal-sci">${a.sci}</div>
+          <div class="modal-tags">
+            ${a.tags.map(t => `<span class="tag" style="${getTagStyle(t, a.tagColors)}">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="modal-habitat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><div style="font-size:.65rem;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:.2rem">Habitat</div><strong>${a.habitat}</strong></div>
+        </div>
+      </div>
+
+      <div class="modal-sections">
+        <div class="modal-box">
+          <h3>Key Facts</h3>
+          <ul>${a.facts.map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-box">
+          <h3>Remarkable Traits</h3>
+          <ul>${a.funFacts.map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>
+      </div>
+
+      <div class="modal-box" style="margin-bottom:1.5rem">
+        <h3>Scientific Adaptation</h3>
+        <p class="adaptation-text">${a.adaptation.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>
+      </div>
+
+      <div class="modal-box" style="margin-bottom:1.5rem;border-color:${a.color}44">
+        <h3>⚡ Superpower</h3>
+        <p class="adaptation-text" style="color:var(--text)">${a.superpower}</p>
+      </div>
+
+      <div class="stats-section">
+        <h3>Capability Profile</h3>
+        <div class="stat-row">
+          ${Object.entries(a.stats).map(([k,v]) => `
+            <div class="stat-item">
+              <div class="stat-label">${k.charAt(0).toUpperCase()+k.slice(1)}</div>
+              <div class="stat-bar-wrap">
+                <div class="stat-bar" style="width:${v}%;background:${getStatColor(v)}"></div>
+              </div>
+              <div class="stat-value" style="color:${getStatColor(v)}">${v}<span style="font-size:.65rem;color:var(--text2);font-weight:400">/100</span></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Filter chips
+const chipsEl = document.getElementById('filter-chips');
+ALL_FILTERS.forEach(f => {
+  const btn = document.createElement('button');
+  btn.className = 'chip' + (f.id === 'all' ? ' active' : '');
+  btn.textContent = f.label;
+  btn.dataset.filter = f.id;
+  btn.addEventListener('click', () => {
+    activeFilter = f.id;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards();
+  });
+  chipsEl.appendChild(btn);
+});
+
+document.getElementById('search').addEventListener('input', function() {
+  searchQuery = this.value.toLowerCase().trim();
+  renderCards();
+});
+
+renderCards();
+
+// HERO CANVAS PARTICLES
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x = Math.random() * W;
+      this.y = init ? Math.random() * H : H + 10;
+      this.size = Math.random() * 1.5 + 0.3;
+      this.speed = Math.random() * 0.4 + 0.1;
+      this.opacity = Math.random() * 0.6 + 0.1;
+      this.color = Math.random() > 0.7 ? '#00e5ff' : Math.random() > 0.5 ? '#39ff14' : '#ffffff';
+    }
+    update() {
+      this.y -= this.speed;
+      if (this.y < -10) this.reset(false);
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.globalAlpha = this.opacity;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function initParticles() {
+    particles = Array.from({length: 120}, () => new Particle());
+  }
+
+  function drawConnections() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 80) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = '#00e5ff';
+          ctx.globalAlpha = (1 - dist/80) * 0.08;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    drawConnections();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+  resize();
+  initParticles();
+  loop();
+})();
+</script>
+</body>
+</html>

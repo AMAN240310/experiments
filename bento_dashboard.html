@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Bento UI Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0a0a0a',
+                        card: '#151515',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        /* Glassmorphism utilities */
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 lg:p-12 flex justify-center items-center">
+
+    <!-- Main Grid Container -->
+    <div class="max-w-[1400px] w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        
+        <!-- ================= COLUMN 1 ================= -->
+        <div class="flex flex-col gap-5 lg:gap-6">
+            
+            <!-- Card 1: Interface -->
+            <div class="relative rounded-[32px] overflow-hidden h-[380px] group cursor-pointer shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&q=80&w=800" 
+                     alt="Smartphone Interface" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/80"></div>
+                
+                <!-- Badges -->
+                <div class="absolute top-5 right-5 glass-pill px-4 py-1.5 rounded-full text-sm font-medium tracking-wide">
+                    321K
+                </div>
+                <div class="absolute bottom-5 left-5 glass-button px-6 py-2.5 rounded-full text-xl font-medium tracking-wide">
+                    Interface
+                </div>
+            </div>
+
+            <!-- Card 2: Sophie Laurent Profile -->
+            <div class="relative rounded-[32px] overflow-hidden h-[540px] shadow-2xl bg-gradient-to-br from-[#ff6b6b] via-[#ff8e53] to-dark p-3 pt-24 group cursor-pointer">
+                <!-- Inner Dark Card -->
+                <div class="bg-[#0a0a0b]/95 backdrop-blur-xl rounded-[28px] w-full h-full p-6 flex flex-col items-center relative border border-white/5 transition-transform duration-500 group-hover:-translate-y-1">
+                    
+                    <!-- Menu Icon -->
+                    <button class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 transition border border-white/10 flex items-center justify-center">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+                    </button>
+
+                    <!-- Avatar -->
+                    <div class="relative -mt-16 mb-3">
+                        <img src="https://i.pravatar.cc/150?u=sophie2" alt="Sophie Laurent" class="w-20 h-20 rounded-full object-cover border-[3px] border-[#0a0a0b]" />
+                        <div class="absolute bottom-1 right-1 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#0a0a0b]"></div>
+                    </div>
+
+                    <!-- Profile Info -->
+                    <h2 class="text-2xl font-medium text-white mb-1">Sophie Laurent</h2>
+                    <p class="text-[#ffb75e] text-sm mb-2">@moneymaker</p>
+                    <p class="text-gray-400 text-xs text-center px-4 mb-4">Lead designer at Kubik Studio</p>
+
+                    <!-- Stats -->
+                    <div class="flex gap-6 text-xs text-gray-500 font-medium mb-6">
+                        <span><strong class="text-white">41</strong> Following</span>
+                        <span><strong class="text-white">21K</strong> Followers</span>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="flex w-full border-b border-white/10 mb-4">
+                        <div class="flex-1 text-center pb-3 text-gray-500 text-sm hover:text-white cursor-pointer transition">Items (3K)</div>
+                        <div class="flex-1 text-center pb-3 text-white text-sm border-b-2 border-white cursor-pointer">Spaces (5)</div>
+                    </div>
+
+                    <!-- Gallery Grid -->
+                    <div class="grid grid-cols-2 gap-3 w-full flex-1 overflow-hidden">
+                        <div class="rounded-2xl overflow-hidden relative group/img">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-110" />
+                            <div class="absolute top-2 right-2 glass-pill px-2 py-0.5 rounded-full text-[10px] text-white/90">887</div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden relative group/img">
+                            <img src="https://images.unsplash.com/photo-1506744626753-dba37c2a98f5?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-110" />
+                            <div class="absolute top-2 right-2 glass-pill px-2 py-0.5 rounded-full text-[10px] text-white/90">767</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= COLUMN 2 ================= -->
+        <div class="flex flex-col gap-5 lg:gap-6">
+            
+            <!-- Card 3: People Space -->
+            <div class="bg-card rounded-[32px] p-6 border border-white/5 shadow-xl hover:border-white/10 transition cursor-pointer">
+                <h3 class="text-xl font-medium text-white mb-2">People space</h3>
+                <p class="text-gray-400 text-xs mb-5 flex items-center gap-2">
+                    120 items <span class="w-1 h-1 bg-gray-600 rounded-full"></span> 
+                    2K Followers <span class="w-1 h-1 bg-gray-600 rounded-full"></span> 
+                    By <span class="text-[#ffb75e]">@moneymaker</span>
+                </p>
+                <div class="flex items-center -space-x-3">
+                    <img src="https://i.pravatar.cc/150?u=1" class="w-11 h-11 rounded-full border-2 border-card relative z-10 hover:-translate-y-1 transition-transform" />
+                    <img src="https://i.pravatar.cc/150?u=2" class="w-11 h-11 rounded-full border-2 border-card relative z-20 hover:-translate-y-1 transition-transform" />
+                    <img src="https://i.pravatar.cc/150?u=3" class="w-11 h-11 rounded-full border-2 border-card relative z-30 hover:-translate-y-1 transition-transform" />
+                    <img src="https://i.pravatar.cc/150?u=4" class="w-11 h-11 rounded-full border-2 border-card relative z-40 hover:-translate-y-1 transition-transform" />
+                    <img src="https://i.pravatar.cc/150?u=5" class="w-11 h-11 rounded-full border-2 border-card relative z-50 hover:-translate-y-1 transition-transform" />
+                    <div class="w-11 h-11 rounded-full border-2 border-card bg-white/10 text-white flex items-center justify-center text-xs font-medium relative z-[60] glass-pill">
+                        +42
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: A-BALANCE -->
+            <div class="relative rounded-[32px] overflow-hidden h-[570px] group cursor-pointer shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&q=80&w=800" 
+                     alt="VR Abstract" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500"></div>
+                
+                <!-- Center Glass Button -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="glass-button px-10 py-5 rounded-[2.5rem] text-3xl font-light tracking-widest text-white/90 group-hover:bg-white/10 transition-colors duration-300">
+                        A-BALANCE
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Tags -->
+            <div class="bg-card rounded-[32px] p-6 border border-white/5 shadow-xl flex items-center justify-center">
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <span class="px-5 py-2.5 rounded-full border border-green-500/20 text-white bg-green-500/10 hover:bg-green-500/20 cursor-pointer transition text-sm font-medium">people</span>
+                    <span class="px-5 py-2.5 rounded-full border border-blue-500/20 text-white bg-blue-500/10 hover:bg-blue-500/20 cursor-pointer transition text-sm font-medium">flower</span>
+                    <span class="px-5 py-2.5 rounded-full border border-pink-500/20 text-white bg-pink-500/10 hover:bg-pink-500/20 cursor-pointer transition text-sm font-medium">skin</span>
+                    <span class="px-5 py-2.5 rounded-full border border-gray-400/20 text-white bg-gray-400/10 hover:bg-gray-400/20 cursor-pointer transition text-sm font-medium">face</span>
+                    <span class="px-5 py-2.5 rounded-full border border-yellow-500/20 text-white bg-yellow-500/10 hover:bg-yellow-500/20 cursor-pointer transition text-sm font-medium">poster</span>
+                    <span class="px-5 py-2.5 rounded-full border border-purple-500/20 text-white bg-purple-500/10 hover:bg-purple-500/20 cursor-pointer transition text-sm font-medium">graphic</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= COLUMN 3 ================= -->
+        <div class="flex flex-col gap-5 lg:gap-6">
+            
+            <!-- Card 6: Masonry Collage -->
+            <div class="grid grid-cols-2 gap-3 h-[420px]">
+                <!-- Left Column -->
+                <div class="flex flex-col gap-3">
+                    <div class="flex-[1.4] rounded-2xl overflow-hidden group cursor-pointer relative">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a303027c028c?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+                    </div>
+                    <div class="flex-[1] rounded-2xl overflow-hidden group cursor-pointer relative">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+                    </div>
+                </div>
+                <!-- Right Column -->
+                <div class="flex flex-col gap-3">
+                    <div class="flex-[1] rounded-2xl overflow-hidden group cursor-pointer relative">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+                    </div>
+                    <div class="flex-[1.4] rounded-2xl overflow-hidden group cursor-pointer relative">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Flowers -->
+            <div class="relative rounded-[32px] overflow-hidden h-[500px] group cursor-pointer shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&q=80&w=800" 
+                     alt="Blue Flowers" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                
+                <!-- Badges -->
+                <div class="absolute top-5 right-5 glass-pill px-4 py-1.5 rounded-full text-sm font-medium tracking-wide text-white">
+                    127K
+                </div>
+                <div class="absolute bottom-5 left-5 glass-button px-6 py-2.5 rounded-full text-xl font-medium tracking-wide text-white">
+                    Flowers
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

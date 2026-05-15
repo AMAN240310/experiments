@@ -1,0 +1,169 @@
+
+<style>
+  h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-sans)}
+  .planner{padding:1.5rem 0}
+  .tabs{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+  .tab{padding:6px 14px;border-radius:999px;border:0.5px solid var(--color-border-secondary);font-size:13px;font-weight:500;cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all .15s}
+  .tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+  .tab:hover:not(.active){background:var(--color-background-secondary)}
+  .cat-panel{display:none}.cat-panel.show{display:block}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1rem}
+  @media(max-width:520px){.split{grid-template-columns:1fr}}
+  .col-head{font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:10px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .activity{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);margin-bottom:8px;cursor:pointer;transition:background .12s}
+  .activity:hover{background:var(--color-background-secondary)}
+  .activity.done{opacity:.5}
+  .check{width:18px;height:18px;min-width:18px;border-radius:4px;border:1.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;transition:all .12s;margin-top:1px}
+  .activity.done .check{background:var(--color-background-success);border-color:var(--color-border-success)}
+  .checkmark{width:10px;height:10px;display:none}
+  .activity.done .checkmark{display:block}
+  .act-text{flex:1}
+  .act-title{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+  .act-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4}
+  .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+  .progress-bar{flex:1;height:6px;border-radius:999px;background:var(--color-background-tertiary);overflow:hidden}
+  .progress-fill{height:100%;border-radius:999px;background:var(--color-text-success);transition:width .3s}
+  .progress-label{font-size:12px;color:var(--color-text-secondary);min-width:60px;text-align:right}
+  .tip-box{margin-top:1.5rem;padding:12px 16px;border-radius:var(--border-radius-md);background:var(--color-background-info);border:0.5px solid var(--color-border-info)}
+  .tip-label{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .tip-text{font-size:13px;color:var(--color-text-info);line-height:1.5}
+  .ask-btn{margin-top:1rem;padding:8px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;font-size:13px;color:var(--color-text-secondary);cursor:pointer;transition:all .12s}
+  .ask-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+</style>
+
+<div class="planner">
+  <h2 class="sr-only">Retirement activity planner covering travel, health, hobbies, and family — with a start-now and in-retirement split for each category.</h2>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="travel">Travel & adventure</button>
+    <button class="tab" data-cat="health">Health & fitness</button>
+    <button class="tab" data-cat="hobbies">Learning & hobbies</button>
+    <button class="tab" data-cat="family">Family time</button>
+  </div>
+
+  <div class="progress-row">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <span class="progress-label" id="prog-label">0 checked off</span>
+  </div>
+
+  <div id="cat-travel" class="cat-panel show">
+    <div class="split">
+      <div>
+        <div class="col-head">Start building now</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Open a travel fund</div><div class="act-sub">Set aside even $50/mo now — it compounds into serious trip money</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Build a bucket list</div><div class="act-sub">Write down 10 destinations — refine over time as you learn more</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Take 1 "practice" trip</div><div class="act-sub">Try slow travel — a week in one city — before retirement</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Learn basic travel photography</div><div class="act-sub">A skill you'll use on every future trip — start with your phone</div></div></div>
+      </div>
+      <div>
+        <div class="col-head">In retirement</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Extended slow travel</div><div class="act-sub">1–3 months abroad — Portugal, Japan, Costa Rica, or Scandinavia</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">National Parks road trip</div><div class="act-sub">No deadlines — explore at your own pace across weeks</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Cultural immersion trips</div><div class="act-sub">Cooking classes, language homestays, local volunteer travel</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Off-season travel</div><div class="act-sub">No school schedules — go during shoulder season for cheaper, quieter trips</div></div></div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">10-year head start tip</div>
+      <div class="tip-text">Retirement travel is less about money and more about fitness — people who stay active now travel more adventurously later. Combine your health and travel goals!</div>
+    </div>
+    <button class="ask-btn" onclick="sendPrompt('Give me a personalized travel bucket list for retirement based on adventure and family time')">Build me a travel bucket list ↗</button>
+  </div>
+
+  <div id="cat-health" class="cat-panel">
+    <div class="split">
+      <div>
+        <div class="col-head">Start building now</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Build a strength habit</div><div class="act-sub">2x/week resistance training is the #1 predictor of independent living at 75+</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Find an enjoyable sport</div><div class="act-sub">Tennis, pickleball, hiking, swimming — something social you'll keep doing</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Lock in sleep & nutrition</div><div class="act-sub">Small consistent improvements now pay huge dividends in your 70s</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Annual health benchmarks</div><div class="act-sub">Track VO2 max, grip strength, and balance — they're leading indicators</div></div></div>
+      </div>
+      <div>
+        <div class="col-head">In retirement</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Morning movement ritual</div><div class="act-sub">Daily walks, yoga, or stretching — structure replaces the work commute</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Join a fitness community</div><div class="act-sub">Group classes, walking clubs, or rec-league sports for accountability</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Adventure fitness goals</div><div class="act-sub">A Camino de Santiago, senior triathlon, or mountain hike to aim toward</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Mind-body practices</div><div class="act-sub">Meditation, tai chi, or qigong — great for longevity and stress</div></div></div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">10-year head start tip</div>
+      <div class="tip-text">Every decade of age requires more lead time to build fitness. The best retirement body is built in your 40s–50s, not after you stop working.</div>
+    </div>
+    <button class="ask-btn" onclick="sendPrompt('Create a 10-year fitness plan to prepare me for an active retirement')">Build a 10-year fitness plan ↗</button>
+  </div>
+
+  <div id="cat-hobbies" class="cat-panel">
+    <div class="split">
+      <div>
+        <div class="col-head">Start building now</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Identify your curiosity list</div><div class="act-sub">What topics did you always want to explore but never had time for?</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Start one creative skill</div><div class="act-sub">Painting, woodworking, writing, music — pick one and go for 6 months</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Audit courses & platforms</div><div class="act-sub">Coursera, MasterClass, local community college — explore what's available</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Learn a new language</div><div class="act-sub">Start now — 10 years of Duolingo or classes before retirement is powerful</div></div></div>
+      </div>
+      <div>
+        <div class="col-head">In retirement</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Deep-dive a passion project</div><div class="act-sub">Write a memoir, master an instrument, build something with your hands</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Audit a university course</div><div class="act-sub">Many universities offer free or low-cost auditing for older adults</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Teach what you know</div><div class="act-sub">Share your expertise — workshops, mentoring, or writing a blog</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Join a club or maker space</div><div class="act-sub">Book clubs, film societies, community gardens, woodworking shops</div></div></div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">10-year head start tip</div>
+      <div class="tip-text">Retirees with at least 2 active hobbies report significantly higher life satisfaction. Start exploring now so you know what sticks before day one of retirement.</div>
+    </div>
+    <button class="ask-btn" onclick="sendPrompt('Help me brainstorm hobbies and learning activities for retirement based on adventure and curiosity')">Brainstorm hobby ideas for me ↗</button>
+  </div>
+
+  <div id="cat-family" class="cat-panel">
+    <div class="split">
+      <div>
+        <div class="col-head">Start building now</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Start a family traditions calendar</div><div class="act-sub">Annual trips, rituals, or holidays that become the family glue</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Capture family stories</div><div class="act-sub">Interview grandparents or older relatives before it's too late — video or audio</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Plan a multigenerational trip</div><div class="act-sub">While parents and kids are still at various ages — these trips are priceless</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Discuss your vision with family</div><div class="act-sub">Share what retirement looks like to you — get family aligned early</div></div></div>
+      </div>
+      <div>
+        <div class="col-head">In retirement</div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Be the grandkid adventures person</div><div class="act-sub">Camping trips, museums, fishing, cooking — build your role as the fun one</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Annual family reunion trip</div><div class="act-sub">You'll have the time and flexibility to be the one who makes it happen</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Write a family history</div><div class="act-sub">Compile stories, photos, and genealogy into something lasting</div></div></div>
+        <div class="activity" onclick="toggle(this)"><div class="check"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="act-text"><div class="act-title">Create a legacy project</div><div class="act-sub">A letter collection, video series, or memory book for future generations</div></div></div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">10-year head start tip</div>
+      <div class="tip-text">The relationships you invest in now deepen over time. Retirees consistently say family moments — not travel or possessions — are what they value most looking back.</div>
+    </div>
+    <button class="ask-btn" onclick="sendPrompt('Help me plan a multigenerational family trip for retirement that combines travel and adventure')">Plan a family trip ↗</button>
+  </div>
+</div>
+
+<script>
+const panels={travel:'cat-travel',health:'cat-health',hobbies:'cat-hobbies',family:'cat-family'};
+document.getElementById('tabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.tab');if(!tab)return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.cat-panel').forEach(p=>p.classList.remove('show'));
+  tab.classList.add('active');
+  document.getElementById(panels[tab.dataset.cat]).classList.add('show');
+});
+function toggle(el){
+  el.classList.toggle('done');
+  updateProgress();
+}
+function updateProgress(){
+  const all=document.querySelectorAll('.activity');
+  const done=document.querySelectorAll('.activity.done');
+  const pct=Math.round(done.length/all.length*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=done.length+' of '+all.length+' checked';
+}
+updateProgress();
+</script>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ares | Mars Exploration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#050505',
+                            card: '#0f0f0f',
+                            red: '#ff3b00',
+                            orange: '#ff6a00'
+                        }
+                    },
+                    backgroundImage: {
+                        'mars-glow': 'radial-gradient(circle at 50% 100%, rgba(255, 59, 0, 0.4) 0%, rgba(20, 5, 0, 0.8) 50%, #050505 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .text-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- Hero Section with Mars Glow Background -->
+    <div class="relative min-h-screen flex flex-col pt-6 bg-brand-dark">
+        <!-- Intense Mars Atmosphere Background -->
+        <div class="absolute inset-0 bg-mars-glow z-0 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-[60vh] bg-gradient-to-t from-brand-red/20 via-brand-orange/5 to-transparent z-0 pointer-events-none opacity-60"></div>
+        
+        <!-- Background Image overlay -->
+        <div class="absolute inset-0 z-0 opacity-30 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=2000'); background-size: cover; background-position: center bottom;"></div>
+
+        <!-- Navbar -->
+        <nav class="relative z-50 w-full max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-white font-bold text-xl tracking-tight cursor-pointer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-red"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                Ares Initiative
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#" class="text-white transition-colors">Mission</a>
+                <a href="#" class="hover:text-white transition-colors">Habitats</a>
+                <a href="#" class="hover:text-white transition-colors">Technology</a>
+                <a href="#" class="hover:text-white transition-colors">Updates</a>
+            </div>
+            <a href="#" class="text-sm font-medium flex items-center gap-2 hover:text-brand-red transition-colors">
+                Join Us <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </nav>
+
+        <!-- Hero Content -->
+        <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col justify-center pb-32">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mt-20">
+                
+                <!-- Left: Huge Typography -->
+                <div class="lg:col-span-7">
+                    <h1 class="text-6xl md:text-7xl lg:text-[84px] font-semibold leading-[1.05] tracking-tight text-white mb-8">
+                        Pioneering <br/>
+                        Humanity's Next <br/>
+                        <span class="text-gradient">Frontier</span>
+                    </h1>
+                    <button class="bg-white text-black px-6 py-3 text-sm font-semibold rounded-full hover:bg-gray-200 transition-colors">
+                        Explore the mission
+                    </button>
+                </div>
+
+                <!-- Right: Description & Glass Panel -->
+                <div class="lg:col-span-5 flex flex-col lg:items-end lg:pt-20">
+                    <p class="text-gray-300 text-lg md:text-xl leading-relaxed max-w-md lg:text-right mb-12">
+                        We help establish a multi-planetary future through resilient habitat design, resource utilization, and advanced deep-space engineering.
+                    </p>
+
+                    <!-- Glass Image Panel -->
+                    <div class="glass-panel p-2 rounded-2xl flex gap-2 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=200" class="w-24 h-24 md:w-32 md:h-32 rounded-xl object-cover opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1454789548928-9efd52dc4031?auto=format&fit=crop&q=80&w=200" class="w-24 h-24 md:w-32 md:h-32 rounded-xl object-cover opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=80&w=200" class="w-24 h-24 md:w-32 md:h-32 rounded-xl object-cover opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Info -->
+            <div class="absolute bottom-8 left-6 lg:left-12 right-6 lg:right-12 flex justify-between items-center text-xs text-gray-500 font-medium uppercase tracking-widest border-t border-white/10 pt-4">
+                <span>© 2026 - Ares</span>
+                <span>Martian Habitats</span>
+                <span>In-Situ Resources</span>
+            </div>
+        </main>
+    </div>
+
+    <!-- About Section -->
+    <section class="bg-brand-dark py-32 border-t border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row gap-16 lg:gap-32 items-center">
+            
+            <!-- Left Dark Circle Graphic -->
+            <div class="w-full md:w-1/3 flex justify-center md:justify-start">
+                <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-brand-card border border-white/5 shadow-2xl relative">
+                    <!-- Subtle glow behind circle -->
+                    <div class="absolute inset-0 rounded-full shadow-[0_0_80px_rgba(255,59,0,0.1)] pointer-events-none"></div>
+                </div>
+            </div>
+
+            <!-- Right Text -->
+            <div class="w-full md:w-2/3">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-2 h-2 bg-brand-red rounded-sm"></div>
+                    <span class="text-sm font-medium text-gray-400">The Mission</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl lg:text-[44px] leading-tight font-light text-gray-500">
+                    We're an aerospace initiative focused on building <span class="text-white font-normal">sustainable martian bases</span> and ensuring human survival through <span class="text-white font-normal">closed-loop life support</span>, robust infrastructure, and relentless <span class="text-white font-normal">technological execution.</span>
+                </h2>
+                <p class="mt-8 text-sm text-gray-500">Establishing the groundwork for an interplanetary species.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration Systems Grid -->
+    <section class="bg-brand-dark py-20 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="mb-16">
+                <h2 class="text-4xl font-semibold text-white">Critical Systems<br/><span class="text-gray-500 font-light">to Drive Colonization</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="bg-brand-card rounded-2xl border border-white/5 p-4 group hover:border-white/10 transition-colors">
+                    <div class="w-full h-64 rounded-xl overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1638274719016-16e911244e8a?auto=format&fit=crop&q=80&w=600" alt="Habitat Modules" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <h3 class="text-white font-semibold text-xl mb-3">Habitat Modules</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Pressurized, radiation-shielded environments designed for psychological well-being and long-term sustainability on the Martian surface.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">Airlocks</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">Shielding</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">Ergonomics</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-card rounded-2xl border border-white/5 p-4 group hover:border-white/10 transition-colors lg:translate-y-12">
+                    <div class="w-full h-64 rounded-xl overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1541873676-a18131494184?auto=format&fit=crop&q=80&w=600" alt="ISRU" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <h3 class="text-white font-semibold text-xl mb-3">ISRU Systems</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        In-Situ Resource Utilization. Extracting subsurface water ice and synthesizing methane propellant from the CO2 atmosphere.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">Sabatier</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">Mining</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">Power</span>
+                    </div>
+                </div>
+
+                <!-- Stat Block Card -->
+                <div class="flex flex-col gap-6">
+                    <div class="bg-brand-card rounded-2xl border border-white/5 p-8 flex flex-col justify-center items-start h-[260px]">
+                        <h3 class="text-6xl md:text-7xl font-bold text-white mb-2 tracking-tighter">7<span class="text-brand-red">M</span></h3>
+                        <p class="text-gray-400 text-sm mb-6">Kilometers closed per day during transfer window.</p>
+                        <button class="bg-white/10 text-white border border-white/20 px-5 py-2 text-xs font-semibold rounded-full hover:bg-white/20 transition-colors">
+                            View Trajectory
+                        </button>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="bg-brand-card rounded-2xl border border-white/5 p-4 group hover:border-white/10 transition-colors flex-1">
+                        <h3 class="text-white font-semibold text-xl mb-3">Life Support</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Closed-loop ecological systems mimicking Earth's biosphere to provide sustainable air, water filtration, and food.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">Hydroponics</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-400">O2 Generation</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Indicator / Stats Section -->
+    <section class="bg-brand-dark py-32 relative z-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brand-red/5 pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                <div class="w-2 h-2 bg-brand-red rounded-sm"></div>
+                <span class="text-sm font-medium text-gray-400">Milestones</span>
+            </div>
+
+            <h2 class="text-4xl md:text-6xl font-semibold text-white mb-6">
+                Almost <span class="text-brand-red">225M</span> km
+            </h2>
+            <p class="text-gray-500 text-sm md:text-base max-w-2xl mx-auto mb-16">
+                The average distance from Earth. Building meaningful interplanetary infrastructure requires forward-thinking engineering and uncompromising safety standards.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-24 border-t border-white/10 pt-16">
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2">9<span class="text-gray-500">mo</span></div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Transit Time</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2">-60<span class="text-gray-500">°C</span></div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Avg Temp</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2">38<span class="text-gray-500">%</span></div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Earth Gravity</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
